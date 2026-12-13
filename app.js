@@ -359,6 +359,7 @@ function renderBossThree(view, extras = {}) {
         ${execFields.map(([label, value]) => `<div class="boss-exec-field"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join("")}
         <div class="boss-exec-field boss-exec-next"><span>${tx("exec.next")}</span><strong>${esc(extras.nextBestAction || tx("next.nothingBlocks"))}</strong></div>
       </div>
+      ${extras.sampleConflict ? `<p class="boss-raw-conflict"><strong>${tx("exec.sampleConflictLabel")}${language === "zh" ? "：" : ": "}</strong>${esc(extras.sampleConflict)}</p>` : ""}
       ${doNotCommit ? `<p class="boss-exec-note">${tx("exec.doNotCommit")} · ${tx("exec.boundary")}</p>` : `<p class="boss-exec-note">${tx("exec.boundary")}</p>`}
     `;
   }
@@ -866,10 +867,10 @@ $("mode-sample").addEventListener("click", () => {
   // sample mode: reuse the existing synthetic opportunity exactly as-is
   current = JSON.parse(JSON.stringify(opportunity));
   $("intake-area").hidden = true;
-  $("run-area").hidden = false;
+  $("run-area").hidden = true;
   showWorkbench();
   runAssessment();
-  scrollToResult();
+  $("workbench").scrollIntoView({ behavior: "instant", block: "start" });
 });
 
 $("mode-blank").addEventListener("click", () => {
@@ -1332,6 +1333,7 @@ function renderResult() {
     netDisplay,
     hasValue: economics.revenue != null,
     controlsText: ownerControlFacts.length ? ownerControlFacts.join(" · ") : tx("result.noBlockers"),
+    sampleConflict: mode === "sample" ? current?.sampleGuide?.[language]?.payment || null : null,
     nextBestAction,
     momentumScore: momentum.score,
     coverageScore: coverage.score,

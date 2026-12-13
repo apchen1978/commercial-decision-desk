@@ -1230,20 +1230,20 @@
       /* BOUNDED VISUAL POLISH: distinguish the two entry intents and make the
          synthetic case read as a short decision story before the data wall. */
       #mode-screen .mode-row { align-items: stretch; gap: 18px; }
-      #mode-screen .mode-card { position: relative; min-height: 202px; padding: 28px 24px 20px; overflow: hidden; }
+      #mode-screen .mode-card { position: relative; min-height: 166px; padding: 20px 22px 16px; overflow: hidden; }
       #mode-screen .mode-card::after { content: ""; position: absolute; right: 22px; bottom: 18px; width: 34px; height: 1px; background: var(--gold); opacity: .7; }
       #mode-screen .mode-card.mode-primary { border-top: 5px solid var(--forest); background: linear-gradient(180deg, #fff 0%, #fbfcf8 100%); }
-      #mode-screen .mode-card.mode-primary::before { content: "01 · YOUR INPUT"; display: block; margin-bottom: 18px; color: var(--amber); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+      #mode-screen .mode-card.mode-primary::before { content: "01 · YOUR INPUT"; display: block; margin-bottom: 12px; color: var(--amber); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
       #mode-screen .mode-card.mode-secondary { border: 1px solid var(--brass); border-top: 5px solid var(--brass); background: var(--surface-2); opacity: 1; }
-      #mode-screen .mode-card.mode-secondary::before { content: "02 · GUIDED CASE"; display: block; margin-bottom: 14px; color: var(--brass); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
-      #mode-screen .mode-card.mode-secondary .mode-badge { margin-bottom: 10px; border: 0; border-radius: 0; padding: 0; background: transparent; color: var(--brass); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+      #mode-screen .mode-card.mode-secondary::before { content: "02 · GUIDED CASE"; display: block; margin-bottom: 10px; color: var(--brass); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+      #mode-screen .mode-card.mode-secondary .mode-badge { margin-bottom: 8px; border: 0; border-radius: 0; padding: 0; background: transparent; color: var(--brass); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
       #mode-screen .mode-card.mode-secondary h3 { font-size: 18px; color: var(--charcoal); }
-      #mode-screen .mode-card p { max-width: 38ch; line-height: 1.6; }
-      #mode-screen .mode-card .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding-bottom: 3px; border-bottom: 1px solid currentColor; }
-      #mode-screen .scenario-intro { max-width: none; margin-top: 38px; padding: 28px 0 0; border-top: 2px solid var(--forest); }
+      #mode-screen .mode-card p { max-width: 38ch; line-height: 1.55; }
+      #mode-screen .mode-card .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding-bottom: 3px; border-bottom: 1px solid currentColor; }
+      #mode-screen .scenario-intro { max-width: none; margin-top: 24px; padding: 20px 0 0; border-top: 2px solid var(--forest); }
       #mode-screen .scenario-intro h2 { max-width: 26ch; font-size: clamp(24px, 3vw, 32px); line-height: 1.18; }
-      #mode-screen .scenario-lead { max-width: 60ch; margin-top: 10px; font-size: 15px; color: var(--charcoal); }
-      #mode-screen .scenario-facts { margin-top: 24px; border: 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); border-radius: 0; background: transparent; }
+      #mode-screen .scenario-lead { max-width: 60ch; margin-top: 8px; font-size: 15px; color: var(--charcoal); }
+      #mode-screen .scenario-facts { margin-top: 16px; border: 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); border-radius: 0; background: transparent; }
       #mode-screen .scenario-fact { min-height: 96px; padding: 18px 16px 16px; background: var(--surface-2); }
       #mode-screen .scenario-fact:first-child { background: var(--ivory); }
       #mode-screen .scenario-fact:nth-child(2) { border-top: 3px solid var(--rust); }
@@ -1255,6 +1255,26 @@
       #mode-screen .scenario-flow > div:nth-of-type(2) { padding: 11px 14px; border: 1px solid var(--brass); background: #fffaf0; box-shadow: 0 6px 18px -16px rgba(116,76,29,.55); }
       #mode-screen .scenario-flow > div:nth-of-type(2) strong { color: var(--charcoal); }
       #mode-screen .scenario-boundary { margin-top: 18px; border-left-color: var(--rust); background: var(--surface-2); padding: 11px 14px; }
+      #mode-screen .scenario-verdict {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px;
+        margin-top: 16px; padding: 14px 16px;
+        border: 1px solid color-mix(in srgb, var(--rust) 36%, transparent);
+        border-left: 4px solid var(--rust);
+        border-radius: 0 8px 8px 0;
+        background: color-mix(in srgb, var(--rust) 5%, var(--surface));
+      }
+      #mode-screen .scenario-verdict-copy { min-width: 0; flex: 1 1 320px; }
+      #mode-screen .scenario-verdict-tag {
+        display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .1em;
+        color: var(--rust); text-transform: uppercase;
+      }
+      #mode-screen .scenario-verdict p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink); line-height: 1.5; font-weight: 600; }
+      #mode-screen .scenario-verdict-cta {
+        display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+        padding: 8px 14px; border-radius: 999px; border: 1px solid var(--forest);
+        background: var(--forest); color: #fff; font-size: 12.5px; font-weight: 700; text-decoration: none;
+      }
+      #mode-screen .scenario-verdict-cta:hover { background: #173b2c; }
       #mode-screen .scenario-sample-link { margin-top: 17px; font-size: 13.5px; }
       @media (max-width: 640px) {
         #mode-screen .mode-row { gap: 12px; }
@@ -1335,6 +1355,13 @@
             <div class="scenario-fact"><strong data-i18n="scenario.fact.payment">90 天帳期 vs 30% 預付款</strong><span data-i18n="scenario.fact.paymentNote">付款來源互相矛盾</span></div>
             <div class="scenario-fact"><strong data-i18n="scenario.fact.delivery">CIF Khalifa Port</strong><span data-i18n="scenario.fact.deliveryNote">進口與安裝責任待確認</span></div>
             <div class="scenario-fact"><strong data-i18n="scenario.fact.authority">最終核准人：UNKNOWN</strong><span data-i18n="scenario.fact.authorityNote">不可假定誰能拍板</span></div>
+          </div>
+          <div class="scenario-verdict">
+            <div class="scenario-verdict-copy">
+              <span class="scenario-verdict-tag" data-i18n="scenario.verdictTag">目前建議：ESCALATE · 先釐清，還不能承諾</span>
+              <p data-i18n="scenario.verdictBody">付款條件互相矛盾（90 天放帳 vs 30% 預付）且最終核准人未明——先解決這兩點，才決定是否承諾 USD 144,000 產能。</p>
+            </div>
+            <a class="scenario-verdict-cta" href="#mode-sample" data-i18n="scenario.verdictCta">打開完整交易檢查 →</a>
           </div>
           <div class="scenario-flow" data-i18n-aria-label="scenario.flowAria" aria-label="工作台決策流程">
             <div><strong data-i18n="scenario.flow.raw">已知交易資訊</strong><span data-i18n="scenario.flow.rawNote">報價、付款、交付、聯絡人</span></div><span class="arrow" aria-hidden="true">→</span>

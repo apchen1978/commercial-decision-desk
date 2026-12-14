@@ -39,6 +39,14 @@
       .capability-title { margin: 0 0 7px; color: var(--forest); font-size: 20px; letter-spacing: -.01em; }
       .capability-body { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--muted); max-width: 64ch; }
       .capability-line { margin: 10px 0 0; color: var(--gold); font-size: 11px; letter-spacing: .04em; }
+      .answer-card { margin: 4px 0 26px; padding: 16px 18px 16px; border: 1px solid var(--line); border-left: 6px solid var(--gold); border-radius: 12px; background: var(--surface, #fff); max-width: 720px; }
+      .answer-kicker { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+      .answer-headline { margin: 4px 0 8px; color: var(--forest); font-size: clamp(24px, 4.4vw, 32px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+      .answer-why { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 5px; }
+      .answer-why li { position: relative; padding-left: 20px; color: var(--ink); font-size: 14px; line-height: 1.5; }
+      .answer-why li::before { content: "!"; position: absolute; left: 0; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 10px; font-weight: 800; line-height: 14px; text-align: center; }
+      .answer-cta { display: inline-block; color: #fff; background: var(--forest); padding: 9px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+      .answer-cta:hover { background: #173b2c; }
       .scenario-intro { max-width: 860px; margin: 26px 0 30px; padding: 20px 0 0; border-top: 1px solid var(--line); }
       .scenario-kicker { margin: 0 0 8px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
       .scenario-intro h2 { margin-bottom: 7px; color: var(--forest); font-size: 23px; letter-spacing: -.02em; }
@@ -1325,6 +1333,17 @@
           <p class="sub" data-i18n="header.subtitle">承諾不是憑感覺：先找出這筆交易還缺哪個答案。</p>
         </div>
       </header>
+
+      <section class="answer-card" aria-labelledby="answer-headline">
+        <p class="answer-kicker" data-i18n="answer.kicker">示範交易 · 一筆 USD 144,000 的詢價</p>
+        <p class="answer-headline" id="answer-headline" data-i18n="answer.headline">先別承諾這一筆。</p>
+        <ul class="answer-why">
+          <li data-i18n="answer.why1">付款條件互相矛盾（90 天帳期 vs 30% 預付款）</li>
+          <li data-i18n="answer.why2">誰能拍板還不知道</li>
+          <li data-i18n="answer.why3">進口與安裝責任待確認</li>
+        </ul>
+        <a class="answer-cta" href="#mode-sample" data-i18n="answer.cta">看這筆單怎麼談 →</a>
+      </section>
 
       <!-- MODE SCREEN -->
       <section id="mode-screen">

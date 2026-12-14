@@ -47,6 +47,11 @@
       .answer-why li::before { content: "!"; position: absolute; left: 0; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 10px; font-weight: 800; line-height: 14px; text-align: center; }
       .answer-cta { display: inline-block; color: #fff; background: var(--forest); padding: 9px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700; text-decoration: none; }
       .answer-cta:hover { background: #173b2c; }
+      .gloss { max-width: 720px; margin: -14px 0 24px; padding: 0 4px; color: var(--muted); font-size: 13px; }
+      .gloss summary { cursor: pointer; color: var(--forest); font-weight: 700; padding: 6px 0; }
+      .gloss dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+      .gloss dt { color: var(--ink); font-weight: 700; } .gloss dd { margin: 0; }
+      @media (max-width: 560px) { .gloss dl { grid-template-columns: 1fr; gap: 1px; } .gloss dd { margin-bottom: 8px; } }
       .scenario-intro { max-width: 860px; margin: 26px 0 30px; padding: 20px 0 0; border-top: 1px solid var(--line); }
       .scenario-kicker { margin: 0 0 8px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
       .scenario-intro h2 { margin-bottom: 7px; color: var(--forest); font-size: 23px; letter-spacing: -.02em; }
@@ -1344,6 +1349,7 @@
         </ul>
         <a class="answer-cta" href="#mode-sample" data-i18n="answer.cta">看這筆單怎麼談 →</a>
       </section>
+      <details class="gloss"><summary data-i18n="gloss.title">名詞小字典（點開看意思）</summary><dl><dt data-i18n="gloss.unk">x</dt><dd data-i18n="gloss.unkD">x</dd><dt data-i18n="gloss.cif">x</dt><dd data-i18n="gloss.cifD">x</dd><dt data-i18n="gloss.lc">x</dt><dd data-i18n="gloss.lcD">x</dd><dt data-i18n="gloss.moq">x</dt><dd data-i18n="gloss.moqD">x</dd><dt data-i18n="gloss.adv">x</dt><dd data-i18n="gloss.advD">x</dd><dt data-i18n="gloss.kyc">x</dt><dd data-i18n="gloss.kycD">x</dd></dl></details>
 
       <!-- MODE SCREEN -->
       <section id="mode-screen">

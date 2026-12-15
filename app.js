@@ -342,6 +342,16 @@ function renderBossThree(view, extras = {}) {
   // engine/view models already produced; nothing is invented here.
   const positionTone = tagClass(extras.recommended);
   const doNotCommit = extras.recommended && extras.recommended !== "PURSUE_NOW";
+  // The sample deep link skips the introduction. Reuse its decision only while
+  // the original payment conflict is still active, never for an entered deal.
+  if (mode === "sample") {
+    const sub = $("workbench-sub");
+    if (doNotCommit && extras.sampleConflict) {
+      sub.innerHTML = `<strong class="sample-call">${tx("answer.headline")}</strong>${tx("workbench.paymentRecords")} <br>${tx("workbench.confirmPayment")}`;
+    } else {
+      sub.textContent = tx("workbench.sampleSubtitle");
+    }
+  }
   const execEl = $("boss-executive");
   if (execEl) {
     execEl.hidden = false;
@@ -359,7 +369,7 @@ function renderBossThree(view, extras = {}) {
         ${execFields.map(([label, value]) => `<div class="boss-exec-field"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join("")}
         <div class="boss-exec-field boss-exec-next"><span>${tx("exec.next")}</span><strong>${esc(extras.nextBestAction || tx("next.nothingBlocks"))}</strong></div>
       </div>
-      ${extras.sampleConflict ? `<p class="boss-raw-conflict"><strong>${tx("exec.sampleConflictLabel")}${language === "zh" ? "：" : ": "}</strong>${esc(extras.sampleConflict)}</p>` : ""}
+      ${extras.sampleConflict ? `<p class="boss-raw-conflict"><strong>${tx("exec.sampleConflictLabel")}${language === "zh-TW" ? "：" : ": "}</strong>${esc(extras.sampleConflict)}</p>` : ""}
       ${doNotCommit ? `<p class="boss-exec-note">${tx("exec.doNotCommit")} · ${tx("exec.boundary")}</p>` : `<p class="boss-exec-note">${tx("exec.boundary")}</p>`}
     `;
   }
@@ -1333,7 +1343,9 @@ function renderResult() {
     netDisplay,
     hasValue: economics.revenue != null,
     controlsText: ownerControlFacts.length ? ownerControlFacts.join(" · ") : tx("result.noBlockers"),
-    sampleConflict: mode === "sample" ? current?.sampleGuide?.[language]?.payment || null : null,
+    sampleConflict: mode === "sample" && g.materialContradictions.some(item => item.id === "CTR-1")
+      ? current.sampleGuide?.[language === "zh-TW" ? "zh" : "en"]?.payment
+      : null,
     nextBestAction,
     momentumScore: momentum.score,
     coverageScore: coverage.score,

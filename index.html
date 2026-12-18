@@ -1316,11 +1316,48 @@
         .room-status { order: 3; width: 100%; white-space: normal; }
         .room-body { padding: 2px 12px 12px; }
       }
+
+      /* first-visit guide (guide-copy.js): what the page answers and how to read it */
+      .guide-open { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 0; border: 1px solid var(--amber); border-radius: 999px; background: #fff8ec; color: var(--amber); padding: 3px 12px 3px 4px; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.5; cursor: pointer; }
+      .guide-open::before { content: "?"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--amber); color: #fff; font-size: 11.5px; }
+      .guide-open:hover, .guide-open:focus-visible { background: #fdeccc; }
+      .guide-open:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+      dialog.guide { width: min(580px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 18px 50px rgba(23,39,31,0.28); overflow: auto; }
+      dialog.guide::backdrop { background: rgba(23,39,31,0.55); }
+      .guide-body { padding: 22px 22px 18px; position: relative; text-align: left; }
+      .guide-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 0; }
+      .guide-x:hover, .guide-x:focus-visible { background: var(--paper); color: var(--ink); }
+      .guide-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--amber); }
+      .guide h2 { margin: 4px 0 10px; font-size: 21px; padding-right: 30px; }
+      .guide-answer { margin: 0 0 12px; font-size: 15px; line-height: 1.6; background: #f4f1e8; border-left: 3px solid var(--forest); border-radius: 6px; padding: 10px 12px; }
+      .guide h3 { margin: 14px 0 6px; font-size: 14px; color: var(--forest); }
+      .guide-steps { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+      .guide-steps li { margin: 5px 0; }
+      .guide-states { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 10px; align-items: baseline; font-size: 13.5px; line-height: 1.5; }
+      .guide-states li { display: contents; }
+      .guide-states b { display: inline-block; justify-self: start; text-align: center; border-radius: 999px; padding: 1px 9px; font-size: 12.5px; color: #fff; background: var(--g, #6f6a62); white-space: nowrap; }
+      .guide-states .PURSUE_NOW b { --g: #2f6b4f; } .guide-states .PURSUE_CONDITIONALLY b { --g: #4f7a3a; } .guide-states .HOLD_FOR_EVIDENCE b { --g: #9a6b1f; } .guide-states .ESCALATE b { --g: #b4552f; } .guide-states .DO_NOT_PURSUE b { --g: #6f6a62; }
+      .guide-states .ESCALATE span { font-weight: 700; }
+      .guide-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+      .guide-demo { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+      .guide-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+      .guide-go { flex: 1 1 220px; border: 0; border-radius: 10px; background: var(--forest); color: #fff; padding: 11px 14px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+      .guide-go:hover, .guide-go:focus-visible { background: #173b2c; }
+      .guide-stay { flex: 0 1 auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); padding: 11px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+      @media (max-width: 480px) { .guide-body { padding: 18px 16px 14px; } .guide h2 { font-size: 19px; } .guide-states { grid-template-columns: 1fr; gap: 2px; } .guide-states span { margin-bottom: 6px; } }
+      /* evidence room: the 4 most useful blocks first, the rest one click away */
+      .room-more { margin: 14px 0 0; }
+      .room-more > summary { cursor: pointer; padding: 10px 4px; font-size: 13.5px; font-weight: 750; color: var(--forest); }
+      .room-more[open] > summary { margin-bottom: 2px; }
+      /* zh: the decorative labels above the two start cards read in Chinese too */
+      html:lang(zh-Hant) #mode-screen .mode-card.mode-primary::before { content: "01 · 你自己的商機"; letter-spacing: .08em; }
+      html:lang(zh-Hant) #mode-screen .mode-card.mode-secondary::before { content: "02 · 示範案例"; letter-spacing: .08em; }
+      html:lang(zh-Hant) #mode-screen .scenario-flow::before { content: "判斷轉折"; letter-spacing: .08em; }
     </style>
   </head>
   <body>
     <nav class="portfolio-nav" aria-label="作品集導覽" data-i18n-aria-label="nav.label">
-      <a id="nav-back" href="https://paulstradecraft.com/#three-questions" data-i18n="nav.back">← 回作品集</a>
+      <a id="nav-back" href="https://paulstradecraft.com/#commercial-decision-desk" data-i18n="nav.back">← 回作品集</a>
       <span class="pos" data-i18n="nav.pos">報價後 · 這筆訂單，現在能不能接？</span>
       <span class="links">
         <a id="nav-prev" href="https://apchen1978.github.io/overseas-lead-discovery-demo/#gulf-chain" data-i18n="nav.prev">上一個：哪些公司值得先開發？</a>
@@ -1338,6 +1375,7 @@
           <p class="eyebrow" data-i18n="header.eyebrow">商務決策工作台 · 手動評估</p>
           <h1 data-i18n="header.title">商務決策工作台</h1>
           <p class="sub" data-i18n="header.subtitle">承諾不是憑感覺：先找出這筆交易還缺哪個答案。</p>
+          <button type="button" class="guide-open" id="guide-open">第一次來？30 秒看懂這頁</button>
         </div>
       </header>
 
@@ -1428,7 +1466,7 @@
           <p class="trust-note" data-i18n="trust.note">這些不是裝飾數字：自動檢查驗證既有規則可重跑，情境回歸驗證既有修正未倒退。它們不代表商業採用或 ROI 已獲證明。</p>
         </div>
 
-        <div class="import-entry">
+        <div class="import-entry" hidden>
           <p class="import-eyebrow" data-i18n="import.eyebrow">來源提案</p>
           <h2 class="import-title" data-i18n="import.title">從海外客戶開發提案開始</h2>
           <p class="import-body" data-i18n="import.body">匯入一份來源提案，先檢視它提供的訊號與未知，再由你逐項確認是否帶入工作台。</p>
@@ -1766,59 +1804,6 @@
               <span data-i18n="room.helper">想看哪一塊再展開；未展開不影響上面的執行摘要。</span>
             </div>
 
-            <details class="room" id="room-snapshot">
-              <summary>
-                <span class="room-title" data-i18n="room.snapshotTitle">商機總覽（詳細欄位與動能）</span>
-                <span class="room-status" id="room-snapshot-status"></span>
-                <span class="room-chevron" aria-hidden="true">›</span>
-              </summary>
-              <div class="room-body">
-                <section id="executive-deal-snapshot" class="executive-snapshot" aria-live="polite"></section>
-              </div>
-            </details>
-
-            <details class="room" id="room-decision">
-              <summary>
-                <span class="room-title" data-i18n="room.decisionTitle">現在應該怎麼做（工作台建議明細）</span>
-                <span class="room-status" id="room-decision-status"></span>
-                <span class="room-chevron" aria-hidden="true">›</span>
-              </summary>
-              <div class="room-body">
-                <div id="result-rec" class="decision-lead" aria-live="polite"></div>
-              </div>
-            </details>
-
-            <details class="room" id="room-brief">
-              <summary>
-                <span class="room-title" data-i18n="room.briefTitle">帶走什麼：Deal Brief 預覽</span>
-                <span class="room-status" id="room-brief-status"></span>
-                <span class="room-chevron" aria-hidden="true">›</span>
-              </summary>
-              <div class="room-body">
-                <section id="brief-preview-area" class="trade-detail brief-preview" aria-live="polite">
-                  <h2 data-i18n="brief.previewHeading">帶走什麼：Deal Brief 預覽</h2>
-                  <div class="card" id="brief-preview-body"></div>
-                </section>
-              </div>
-            </details>
-
-            <details class="room" id="room-economics">
-              <summary>
-                <span class="room-title" data-i18n="room.economicsTitle">這筆單目前可能賺多少（經濟計算）</span>
-                <span class="room-status" id="room-economics-status"></span>
-                <span class="room-chevron" aria-hidden="true">›</span>
-              </summary>
-              <div class="room-body">
-                <section id="blank-economics-result" class="trade-detail" aria-live="polite">
-                  <h2 data-i18n="economics.heading">Deal Economics Bridge</h2>
-                  <div class="card">
-                    <div id="economics-bridge"></div>
-                    <p class="economics-trace" id="economics-trace"></p>
-                  </div>
-                </section>
-              </div>
-            </details>
-
             <details class="room" id="room-actions">
               <summary>
                 <span class="room-title" data-i18n="room.actionsTitle">下一步先做什麼（優先行動）</span>
@@ -1847,48 +1832,6 @@
               </div>
             </details>
 
-            <details class="room" id="room-structure">
-              <summary>
-                <span class="room-title" data-i18n="room.structureTitle">這筆交易怎麼運作（交易結構）</span>
-                <span class="room-status" id="room-structure-status"></span>
-                <span class="room-chevron" aria-hidden="true">›</span>
-              </summary>
-              <div class="room-body">
-                <section id="result-evidence" class="commercial-structure" aria-live="polite">
-                  <h2 data-i18n="structure.heading">交易結構</h2>
-                  <div class="card" id="commercial-structure"></div>
-                </section>
-                <section id="blank-context-result" class="commercial-structure" aria-live="polite">
-                  <h2 data-i18n="context.resultHeading">商機骨架</h2>
-                  <div class="card" id="blank-commercial-context"></div>
-                </section>
-              </div>
-            </details>
-
-            <details class="room" id="room-trade">
-              <summary>
-                <span class="room-title" data-i18n="room.tradeTitle">付款／交付／驗收結構</span>
-                <span class="room-status" id="room-trade-status"></span>
-                <span class="room-chevron" aria-hidden="true">›</span>
-              </summary>
-              <div class="room-body">
-                <section class="trade-detail" aria-live="polite">
-                  <h2 data-i18n="trade.heading">貿易交易結構</h2>
-                  <div class="card" id="trade-deal-structure"></div>
-                </section>
-              </div>
-            </details>
-
-            <details class="room" id="room-security">
-              <summary>
-                <span class="room-title" data-i18n="room.securityTitle">付款保障與匯率（信用狀・信保・匯率）</span>
-                <span class="room-status" id="room-security-status"></span>
-                <span class="room-chevron" aria-hidden="true">›</span>
-              </summary>
-              <div class="room-body">
-                <section class="security-fx" id="security-fx-area" aria-live="polite"></section>
-              </div>
-            </details>
             <details class="room" id="room-flip">
               <summary>
                 <span class="room-title" data-i18n="room.flipTitle">什麼條件會翻轉判斷（翻轉地圖）</span>
@@ -1897,25 +1840,6 @@
               </summary>
               <div class="room-body">
                 <section class="flip-map" id="flip-map-area" aria-live="polite"></section>
-              </div>
-            </details>
-            <details class="room" id="room-path">
-              <summary>
-                <span class="room-title" data-i18n="room.pathTitle">哪個證據會改變判斷（Decision Path）</span>
-                <span class="room-status" id="room-path-status"></span>
-                <span class="room-chevron" aria-hidden="true">›</span>
-              </summary>
-              <div class="room-body">
-                <section class="decision-path" id="decision-path-area" hidden aria-live="polite">
-                  <h2 data-i18n="path.heading">Decision Path：證據如何影響判斷</h2>
-                  <div class="card" id="decision-path-current"></div>
-                  <div class="card">
-                    <h3 data-i18n="path.tryChange">試跑一個假設的證據變化</h3>
-                    <div class="path-options" id="decision-path-options"></div>
-                    <p class="muted" id="decision-path-empty" data-i18n="path.noSelection">選擇一個假設的證據變化，查看同一套規則會如何重新判斷。</p>
-                  </div>
-                  <div class="card path-detail" id="decision-path-detail" hidden></div>
-                </section>
               </div>
             </details>
 
@@ -1935,12 +1859,125 @@
                     <div class="btn-row export-actions">
                       <button type="button" class="secondary" id="btn-export-md" data-i18n="export.markdown">下載 Markdown</button>
                       <button type="button" class="secondary" id="btn-export-txt" data-i18n="export.text">下載純文字</button>
-                      <button type="button" class="secondary" id="btn-export-ledger" data-i18n="export.ledger">匯出決策快照</button>
+                      <button type="button" class="secondary" id="btn-export-ledger" data-i18n="export.ledger" hidden>匯出決策快照</button>
                     </div>
                   </div>
                   <p class="export-status muted" id="export-status"></p>
                 </section>
               </div>
+            </details>
+
+            <!-- Less-used blocks stay one click further down, so a first-time reader sees 4 blocks, not 12. -->
+            <details class="room-more" id="room-more">
+              <summary id="room-more-summary">更多細節</summary>
+              <details class="room" id="room-snapshot">
+                <summary>
+                  <span class="room-title" data-i18n="room.snapshotTitle">商機總覽（詳細欄位與動能）</span>
+                  <span class="room-status" id="room-snapshot-status"></span>
+                  <span class="room-chevron" aria-hidden="true">›</span>
+                </summary>
+                <div class="room-body">
+                  <section id="executive-deal-snapshot" class="executive-snapshot" aria-live="polite"></section>
+                </div>
+              </details>
+              <details class="room" id="room-decision">
+                <summary>
+                  <span class="room-title" data-i18n="room.decisionTitle">現在應該怎麼做（工作台建議明細）</span>
+                  <span class="room-status" id="room-decision-status"></span>
+                  <span class="room-chevron" aria-hidden="true">›</span>
+                </summary>
+                <div class="room-body">
+                  <div id="result-rec" class="decision-lead" aria-live="polite"></div>
+                </div>
+              </details>
+              <details class="room" id="room-brief">
+                <summary>
+                  <span class="room-title" data-i18n="room.briefTitle">帶走什麼：Deal Brief 預覽</span>
+                  <span class="room-status" id="room-brief-status"></span>
+                  <span class="room-chevron" aria-hidden="true">›</span>
+                </summary>
+                <div class="room-body">
+                  <section id="brief-preview-area" class="trade-detail brief-preview" aria-live="polite">
+                    <h2 data-i18n="brief.previewHeading">帶走什麼：Deal Brief 預覽</h2>
+                    <div class="card" id="brief-preview-body"></div>
+                  </section>
+                </div>
+              </details>
+              <details class="room" id="room-economics">
+                <summary>
+                  <span class="room-title" data-i18n="room.economicsTitle">這筆單目前可能賺多少（經濟計算）</span>
+                  <span class="room-status" id="room-economics-status"></span>
+                  <span class="room-chevron" aria-hidden="true">›</span>
+                </summary>
+                <div class="room-body">
+                  <section id="blank-economics-result" class="trade-detail" aria-live="polite">
+                    <h2 data-i18n="economics.heading">Deal Economics Bridge</h2>
+                    <div class="card">
+                      <div id="economics-bridge"></div>
+                      <p class="economics-trace" id="economics-trace"></p>
+                    </div>
+                  </section>
+                </div>
+              </details>
+              <details class="room" id="room-structure">
+                <summary>
+                  <span class="room-title" data-i18n="room.structureTitle">這筆交易怎麼運作（交易結構）</span>
+                  <span class="room-status" id="room-structure-status"></span>
+                  <span class="room-chevron" aria-hidden="true">›</span>
+                </summary>
+                <div class="room-body">
+                  <section id="result-evidence" class="commercial-structure" aria-live="polite">
+                    <h2 data-i18n="structure.heading">交易結構</h2>
+                    <div class="card" id="commercial-structure"></div>
+                  </section>
+                  <section id="blank-context-result" class="commercial-structure" aria-live="polite">
+                    <h2 data-i18n="context.resultHeading">商機骨架</h2>
+                    <div class="card" id="blank-commercial-context"></div>
+                  </section>
+                </div>
+              </details>
+              <details class="room" id="room-trade">
+                <summary>
+                  <span class="room-title" data-i18n="room.tradeTitle">付款／交付／驗收結構</span>
+                  <span class="room-status" id="room-trade-status"></span>
+                  <span class="room-chevron" aria-hidden="true">›</span>
+                </summary>
+                <div class="room-body">
+                  <section class="trade-detail" aria-live="polite">
+                    <h2 data-i18n="trade.heading">貿易交易結構</h2>
+                    <div class="card" id="trade-deal-structure"></div>
+                  </section>
+                </div>
+              </details>
+              <details class="room" id="room-security">
+                <summary>
+                  <span class="room-title" data-i18n="room.securityTitle">付款保障與匯率（信用狀・信保・匯率）</span>
+                  <span class="room-status" id="room-security-status"></span>
+                  <span class="room-chevron" aria-hidden="true">›</span>
+                </summary>
+                <div class="room-body">
+                  <section class="security-fx" id="security-fx-area" aria-live="polite"></section>
+                </div>
+              </details>
+              <details class="room" id="room-path">
+                <summary>
+                  <span class="room-title" data-i18n="room.pathTitle">哪個證據會改變判斷（Decision Path）</span>
+                  <span class="room-status" id="room-path-status"></span>
+                  <span class="room-chevron" aria-hidden="true">›</span>
+                </summary>
+                <div class="room-body">
+                  <section class="decision-path" id="decision-path-area" hidden aria-live="polite">
+                    <h2 data-i18n="path.heading">Decision Path：證據如何影響判斷</h2>
+                    <div class="card" id="decision-path-current"></div>
+                    <div class="card">
+                      <h3 data-i18n="path.tryChange">試跑一個假設的證據變化</h3>
+                      <div class="path-options" id="decision-path-options"></div>
+                      <p class="muted" id="decision-path-empty" data-i18n="path.noSelection">選擇一個假設的證據變化，查看同一套規則會如何重新判斷。</p>
+                    </div>
+                    <div class="card path-detail" id="decision-path-detail" hidden></div>
+                  </section>
+                </div>
+              </details>
             </details>
           </div>
 
@@ -1987,6 +2024,24 @@
         <span class="foot-line" data-i18n="result.footerFx">「今日參考匯率」只讀取公開匯率，不傳送案例資料。</span>
       </footer>
     </div>
+  <dialog class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-body">
+      <button type="button" class="guide-x" id="guide-x" aria-label="關閉導覽">×</button>
+      <p class="guide-kicker" id="guide-kicker"></p>
+      <h2 id="guide-title"></h2>
+      <p class="guide-answer" id="guide-answer"></p>
+      <h3 id="guide-steps-title"></h3>
+      <ol class="guide-steps" id="guide-steps"></ol>
+      <h3 id="guide-labels-title"></h3>
+      <ul class="guide-states" id="guide-states"></ul>
+      <p class="guide-note" id="guide-unknown"></p>
+      <p class="guide-demo" id="guide-demo"></p>
+      <div class="guide-actions">
+        <button type="button" class="guide-go" id="guide-go"></button>
+        <button type="button" class="guide-stay" id="guide-stay"></button>
+      </div>
+    </div>
+  </dialog>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

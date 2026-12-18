@@ -23,6 +23,7 @@ import { downloadLedgerSnapshot } from "./workbench-ledger.js";
 import { buildFinalDecisionSummaryState } from "./final-decision-summary.js";
 import { createImportPreview, reviewImportSignal, confirmImportContext, buildConfirmedInput } from "./intake-import.js";
 import { buildBossThree } from "./boss-three.js";
+import { GUIDE_COPY, GUIDE_STATES } from "./guide-copy.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -491,7 +492,7 @@ function syncEvidenceRooms({ economics, commercialView, tradeView, momentum, cov
   setRoomStatus("room-path-status", pathArea && !pathArea.hidden && decisionPathExperiment ? `${decisionPathExperiment.paths.length}` : "");
   setRoomStatus("room-flip-status", lastFlipMap ? (lastFlipMap.terminal.length ? "!" : lastFlipMap.route.steps.length ? `${lastFlipMap.route.steps.length}` : "") : "", lastFlipMap && lastFlipMap.terminal.length ? "warn" : "");
   { const attention = (lastSecurity?.needsAttention ? 1 : 0) + (lastFx?.needsAttention ? 1 : 0); setRoomStatus("room-security-status", attention ? `${attention}` : "", attention ? "warn" : ""); }
-  setRoomStatus("room-export-status", "MD · TXT · JSON");
+  setRoomStatus("room-export-status", "MD · TXT");
   // 3. room visibility mirrors its content section (mode-specific blocks)
   const econInner = $("blank-economics-result");
   const econRoom = $("room-economics");
@@ -500,6 +501,12 @@ function syncEvidenceRooms({ economics, commercialView, tradeView, momentum, cov
   if (pathRoom && pathArea) pathRoom.hidden = pathArea.hidden;
   const evidenceRoom = $("evidence-room");
   if (evidenceRoom) evidenceRoom.hidden = false;
+  // 4. "More detail" counts only the blocks this mode actually shows.
+  const more = $("room-more");
+  if (more) {
+    const shown = [...more.querySelectorAll(":scope > details.room")].filter((room) => !room.hidden).length;
+    $("room-more-summary").textContent = tx("room.more").replace("{n}", String(shown));
+  }
 }
 
 function renderCommercialContext(context = {}) {
@@ -739,18 +746,19 @@ function renderPreviewBand() {
     },
     {
       k: "2", title: tx("preview.cardEconomics"), body: tx("preview.cardEconomicsBody"),
-      big: econ.expectedNetContribution != null ? `${econ.expectedNetContribution} ${econ.currency || "CNY"}` : tx("preview.notCalculated"),
+      big: econ.expectedNetContribution != null ? `${Number(econ.expectedNetContribution).toLocaleString("en-US")} ${econ.currency || "CNY"}` : tx("preview.notCalculated"),
       kv: [
-        [tx("preview.revenue"), econ.revenue != null ? `${econ.revenue} ${econ.currency || ""}`.trim() : tx("preview.unknown")],
+        [tx("preview.revenue"), econ.revenue != null ? `${Number(econ.revenue).toLocaleString("en-US")} ${econ.currency || ""}`.trim() : tx("preview.unknown")],
         [tx("preview.reading"), tx(`economics.reading.${econ.reading || "unknown"}`)],
       ],
     },
     {
       k: "3", title: tx("preview.cardTrade"), body: tx("preview.cardTradeBody"),
-      big: trade.payment?.termsStatus || tx("preview.unknown"),
+      // Same words as the trade room chip, never the raw engine code (INCOMPLETE / COMPLETE).
+      big: trade.payment?.termsStatus ? (trade.payment.termsStatus === "COMPLETE" ? tx("trade.confirmed") : tx("trade.notConfirmed")) : tx("preview.unknown"),
       kv: [
         [tx("preview.delivery"), trade.delivery?.declaredTerm || tx("preview.unknown")],
-        [tx("preview.exposure"), trade.payment?.exposure != null ? `${trade.payment.exposure} CNY` : tx("preview.unknown")],
+        [tx("preview.exposure"), trade.payment?.exposure != null ? `${Number(trade.payment.exposure).toLocaleString("en-US")} CNY` : tx("preview.unknown")],
       ],
     },
     {
@@ -777,10 +785,9 @@ function renderPreviewBand() {
     },
     {
       k: "6", title: tx("preview.cardExport"), body: tx("preview.cardExportBody"),
-      big: tx("preview.exports3"),
+      big: tx("preview.exports2"),
       kv: [
-        [tx("preview.dealBrief"), "MD / TXT"],
-        [tx("preview.ledger"), "JSON"],
+        [tx("preview.dealBrief"), "Markdown / TXT"],
       ],
     },
   ];
@@ -810,8 +817,8 @@ function applyLanguage() {
   // The lead-discovery demo also honours ?lang=, so the previous link keeps the language.
   // #gulf-chain lands on the same Gulf hospitality buyer this desk's sample deal uses.
   $("nav-prev").href = "https://apchen1978.github.io/overseas-lead-discovery-demo/" + (language === "en" ? "?lang=en" : "") + "#gulf-chain";
-  // The portfolio homepage now reads ?lang=, so "back to portfolio" keeps the language too.
-  $("nav-back").href = "https://paulstradecraft.com/" + (language === "en" ? "?lang=en" : "") + "#three-questions";
+  // The portfolio homepage reads ?lang=, so "back to portfolio" keeps the language and lands on this work's card.
+  $("nav-back").href = "https://paulstradecraft.com/" + (language === "en" ? "?lang=en" : "") + "#commercial-decision-desk";
   $("nav-next").href = tradeProfitNavigatorUrl();
   $("lang-zh").classList.toggle("active", language === "zh-TW");
   $("lang-en").classList.toggle("active", language === "en");
@@ -825,8 +832,31 @@ function applyLanguage() {
     $("workbench-sub").textContent = tx("workbench.blankSubtitle");
     rerenderLists();
   }
+  renderGuide();
+  // The sample preview cards are built once; rebuild them so they follow the language switch.
+  const previewGrid = $("preview-grid");
+  if (previewGrid?.dataset.rendered) { delete previewGrid.dataset.rendered; if (!$("mode-screen").hidden) renderPreviewBand(); }
   if (engine) renderResult();
   if (intakePreview) renderIntakePreview();
+}
+
+// --- first-visit guide: what this page answers and how to read it (guide-copy.js) ---
+function renderGuide() {
+  const g = GUIDE_COPY[language] || GUIDE_COPY.en;
+  const labels = stateLabels(language);
+  $("guide-open").textContent = g.open;
+  $("guide-x").setAttribute("aria-label", g.closeLabel);
+  $("guide-kicker").textContent = g.kicker;
+  $("guide-title").textContent = g.title;
+  $("guide-answer").textContent = g.answer;
+  $("guide-steps-title").textContent = g.stepsTitle;
+  $("guide-steps").innerHTML = g.steps.map((step) => `<li>${esc(step)}</li>`).join("");
+  $("guide-labels-title").textContent = g.labelsTitle;
+  $("guide-states").innerHTML = GUIDE_STATES.map((state) => `<li class="${state}"><b>${esc(labels[state])}</b><span>${esc(g.means[state])}</span></li>`).join("");
+  $("guide-unknown").textContent = g.unknownNote;
+  $("guide-demo").textContent = g.demo;
+  $("guide-go").textContent = g.go;
+  $("guide-stay").textContent = g.stay;
 }
 
 function initialLanguage() {
@@ -870,6 +900,20 @@ $("intake-proposal-file").addEventListener("change", async (event) => {
   renderIntakePreview();
   event.target.value = "";
 });
+
+// Every "see how this deal gets negotiated" link opens the sample and lands on the reading.
+// A plain #mode-sample link does nothing when the address already ends in #mode-sample
+// (no hashchange), so the links are handled here instead of by the browser.
+function openSampleReading() {
+  if (mode !== "sample" || $("workbench").hidden) $("mode-sample").click();
+  if (location.hash !== "#mode-sample") history.replaceState(null, "", location.pathname + location.search + "#mode-sample");
+  const target = $("result-area") && !$("result-area").hidden ? $("result-area") : $("workbench");
+  target.scrollIntoView({ behavior: "instant", block: "start" });
+}
+document.querySelectorAll('a[href="#mode-sample"]').forEach((link) => link.addEventListener("click", (event) => {
+  event.preventDefault();
+  openSampleReading();
+}));
 
 $("mode-sample").addEventListener("click", () => {
   mode = "sample";
@@ -1801,3 +1845,24 @@ function bootFromHash() {
 }
 window.addEventListener("hashchange", bootFromHash);
 bootFromHash();
+
+// Guide: opens once per visit for a first-time reader; ?guide=0 turns it off,
+// and a link straight into the blank workbench skips it.
+const guide = $("guide");
+const openGuide = () => { if (!guide.open) guide.showModal(); };
+const closeGuide = () => { if (guide.open) guide.close(); };
+$("guide-open").addEventListener("click", openGuide);
+$("guide-x").addEventListener("click", closeGuide);
+$("guide-stay").addEventListener("click", closeGuide);
+$("guide-go").addEventListener("click", () => { closeGuide(); openSampleReading(); });
+guide.addEventListener("click", (event) => { if (event.target === guide) closeGuide(); }); // the dimmed backdrop
+guide.addEventListener("close", () => {
+  try { sessionStorage.setItem("cdd-guide-seen", "1"); } catch {}
+  $("guide-open").focus({ preventScroll: true });
+});
+{
+  let seen = false;
+  try { seen = sessionStorage.getItem("cdd-guide-seen") === "1"; } catch {}
+  const skip = new URLSearchParams(location.search).get("guide") === "0" || location.hash === "#mode-blank";
+  if (!seen && !skip) openGuide();
+}

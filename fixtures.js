@@ -54,7 +54,7 @@ const baseOpportunity = {
     },
     en: {
       quantityPricing: "12,000 metres is the RFP planning basis (in this case, 'metre' means one metre of finished width, supplied as finished goods and excluding on-site installation); target price is USD 12/metre (CIF) with a requested 5% discount. It is not a committed purchase quantity.",
-      payment: "The RFP says payment 90 days after delivery; a referral note only mentions 30% advance. The trigger and date for the remaining 70% are still UNKNOWN.",
+      payment: "The RFP says payment 90 days after delivery; a referral note only mentions 30% advance. No one has yet said when or on what trigger the remaining 70% is paid.",
       specification: "Hospitality interior products; the sample/mockup is planning-level only. Hospitality fire-rating and certification still need formal approval evidence.",
       authority: "Daniel Al-Mansoori is the demo procurement contact. Purchasing and technical paths are known; final commercial authority remains UNKNOWN.",
       delivery: "The demo baseline quote is CIF Khalifa Port. Site installation, import clearance, duty, warranty and site liability are outside the supply scope until confirmed.",

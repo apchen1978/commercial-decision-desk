@@ -68,6 +68,6 @@ for (const [file, text] of [['OneDeal.jsx', oneDeal], ['i18n.jsx', i18n], ['work
   ok(!/480,000|110,480|31,574|48 萬美元|12 萬美元資金成本前/.test(text), `no retired Gulf display amounts in scoped file: ${file}`);
 }
 const tpnCopy = read(tpn, 'i18n.js');
-ok(tpnCopy.includes('not a full DDP quote') && tpnCopy.includes('淨貢獻會低於最低要求'), 'duty switch remains a limited sensitivity, not a full DDP quote');
+ok(tpnCopy.includes('not a full DDP quote') && tpnCopy.includes('非完整 DDP 報價'), 'duty switch remains a limited sensitivity, not a full DDP quote');
 
 console.log(JSON.stringify({ result: 'PASS', checks, canonicalRuntimeChecks: calculation.checks, baseline: calculation.baseline, scope: 'LOCAL_ONLY_NO_PUBLICATION', visualReviewRequiredSeparately: true }, null, 2));

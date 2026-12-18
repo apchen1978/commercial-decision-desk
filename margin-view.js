@@ -32,19 +32,19 @@ function render(r) {
   const currency = $("in-currency").value;
   const money = (v) => (v === null || v === undefined ? "UNKNOWN" : `${v.toLocaleString()} ${currency}`);
   const kv = [
-    ["有效淨貢獻", money(r.expectedNetContribution)],
+    ["有效邊際貢獻", money(r.expectedNetContribution)],
     ["有效毛利", bps === null ? "UNKNOWN" : (bps / 100).toFixed(1) + "%"],
     ["成本轉嫁後毛利", r.marginAfterCostShiftBps === null ? "UNKNOWN" : (r.marginAfterCostShiftBps / 100).toFixed(1) + "%"],
     ["總已知成本", money(r.totalKnownCosts)],
     ["收入", money(r.revenue)],
     ["門檻對照", r.thresholdBps === null ? "未宣告" : (r.thresholdBps / 100).toFixed(1) + "%"],
-    ["缺口（vs 最低淨貢獻）", r.gap === null ? "UNKNOWN" : money(r.gap)],
+    ["缺口（vs 最低邊際貢獻）", r.gap === null ? "UNKNOWN" : money(r.gap)],
   ];
   $("r-kv").innerHTML = kv.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("");
 
   const reading = {
     POSITIVE: "解讀：正貢獻——目前估算為正，但這不代表核准、接受訂單或可承諾。",
-    BREAK_EVEN: "解讀：打平——目前估算無淨貢獻。",
+    BREAK_EVEN: "解讀：打平——目前估算無邊際貢獻。",
     NEGATIVE: "解讀：負貢獻——目前估算為負，需由你判斷是否值得。",
     UNKNOWN: "解讀：UNKNOWN——缺關鍵數字，無法計算；不猜測。",
   }[r.reading] || "解讀：UNKNOWN。";

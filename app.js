@@ -808,7 +808,8 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = tx(el.dataset.i18nPlaceholder); });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => { el.setAttribute("aria-label", tx(el.dataset.i18nAriaLabel)); });
   // The lead-discovery demo also honours ?lang=, so the previous link keeps the language.
-  $("nav-prev").href = "https://apchen1978.github.io/overseas-lead-discovery-demo/" + (language === "en" ? "?lang=en" : "");
+  // #gulf-chain lands on the same Gulf hospitality buyer this desk's sample deal uses.
+  $("nav-prev").href = "https://apchen1978.github.io/overseas-lead-discovery-demo/" + (language === "en" ? "?lang=en" : "") + "#gulf-chain";
   // The portfolio homepage now reads ?lang=, so "back to portfolio" keeps the language too.
   $("nav-back").href = "https://paulstradecraft.com/" + (language === "en" ? "?lang=en" : "") + "#three-questions";
   $("nav-next").href = tradeProfitNavigatorUrl();

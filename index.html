@@ -1353,6 +1353,8 @@
       html:lang(zh-Hant) #mode-screen .mode-card.mode-primary::before { content: "01 · 你自己的商機"; letter-spacing: .08em; }
       html:lang(zh-Hant) #mode-screen .mode-card.mode-secondary::before { content: "02 · 示範案例"; letter-spacing: .08em; }
       html:lang(zh-Hant) #mode-screen .scenario-flow::before { content: "判斷轉折"; letter-spacing: .08em; }
+      /* 30-second reading on a phone: "where it is stuck" starts its own row, flush left like the others */
+      @media (max-width: 700px) { .boss-three.sample-mode .boss-exec-field:nth-child(3) { grid-column: 1 / -1; margin-top: 12px; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--hairline); } }
     </style>
   </head>
   <body>
@@ -1461,7 +1463,7 @@
             <a class="badge" href="https://github.com/apchen1978/commercial-decision-desk" target="_blank" rel="noopener"><span class="dot"></span><span data-i18n="badge.verify">自動檢查</span> <span class="mono-num" data-i18n="badge.verifyNum">65/65</span></a>
             <a class="badge" href="https://github.com/apchen1978/commercial-decision-desk/tree/main/scenario-test" target="_blank" rel="noopener"><span class="dot"></span><span data-i18n="badge.scenarios">情境回歸</span> <span class="mono-num">21</span></a>
             <a class="badge" href="https://github.com/apchen1978/commercial-decision-desk" target="_blank" rel="noopener"><span class="dot"></span><span data-i18n="badge.gates">KYC + Margin 關卡已實作</span></a>
-            <a class="badge" href="#"><span class="dot"></span><span data-i18n="badge.manual">無 API key · 手動優先</span></a>
+            <span class="badge"><span class="dot"></span><span data-i18n="badge.manual">無 API key · 手動優先</span></span>
           </div>
           <p class="trust-note" data-i18n="trust.note">這些不是裝飾數字：自動檢查驗證既有規則可重跑，情境回歸驗證既有修正未倒退。它們不代表商業採用或 ROI 已獲證明。</p>
         </div>

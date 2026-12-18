@@ -35,7 +35,7 @@ for (const lang of ["zh-TW", "en"]) {
 // Same conclusion everywhere: the hero, the state chip and the guide say "not yet, the decision-maker decides".
 check(t("answer.headline", "zh-TW").startsWith("先別承諾") && t("state.escalate", "zh-TW").startsWith("先別承諾"), "zh: hero and ESCALATE label use the same words");
 check(t("state.escalate", "en").startsWith("Not yet"), "en: ESCALATE label starts with Not yet");
-check(!/需要進一步判斷|先升級判斷/.test(readFileSync(new URL("./i18n.js", import.meta.url), "utf8")), "zh: the old second wording for the same conclusion is gone");
+check(!/需要進一步判斷|先升級判斷|暫不承諾|先把判斷升級/.test(readFileSync(new URL("./i18n.js", import.meta.url), "utf8")), "zh: the old second wording for the same conclusion is gone");
 
 // What a first-time visitor sees on the page.
 const page = readFileSync(new URL("./index.html", import.meta.url), "utf8");

@@ -45,10 +45,10 @@ const baseOpportunity = {
   // Decision Core, Momentum, Coverage, or a manual assessment.
   sampleGuide: {
     zh: {
-      quantityPricing: "12,000 metres 為 RFP 規劃基準（本案例的「公尺」指一公尺成品寬度，為成品供貨，不含現場安裝）；目標單價 USD 12／metre（CIF），買方要求 5% 折讓。此數量尚非已承諾採購量。",
-      payment: "RFP 提到交付後 90 天付款；轉介紀錄僅提到 30% 預付款。其餘 70% 的觸發條件與日期仍為 UNKNOWN。",
-      specification: "飯店室內產品；樣品／mockup 僅作規劃基準。飯店防焰與認證仍需以正式核准文件確認。",
-      authority: "Daniel Al-Mansoori 為示範採購聯絡人；採購與技術路徑已知，但最終商務核准人仍為 UNKNOWN。",
+      quantityPricing: "12,000 公尺為詢價文件的規劃基準（本案例的「公尺」指一公尺成品寬度，為成品供貨，不含現場安裝）；目標單價 USD 12／公尺（CIF），買方要求 5% 折讓。此數量尚非已承諾採購量。",
+      payment: "詢價文件寫交付後 90 天付款；轉介紀錄僅提到 30% 預付款。其餘 70% 的觸發條件與日期仍為未知。",
+      specification: "飯店室內產品；樣品／實樣 僅作規劃基準。飯店防焰與認證仍需以正式核准文件確認。",
+      authority: "Daniel Al-Mansoori 為示範採購聯絡人；採購與技術路徑已知，但最終商務核准人仍為未知。",
       delivery: "示範基準報價為 CIF Khalifa Port；現場安裝、進口清關、關稅、保固與場地責任未被納入供貨範圍。",
       economics: "已填入收入、產品成本、貿易／物流、專案成本與風險準備金；資金成本前預期淨貢獻 USD 36,000，仍不是接受訂單的授權。每公尺 USD 6.60 的商品成本為示範假設，不代表任何供應商報價。",
     },

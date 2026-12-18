@@ -147,6 +147,14 @@ Checks: all hard rules, UNKNOWN stays UNKNOWN, contradiction visible,
 deterministic payment reproducible (two runs identical), disclosure present,
 human approval required, network policy (only the optional rate source may make a request, and only a plain GET with a currency pair), no persistence in the engine, no real records.
 
+### First-visit guide
+
+A first-time visitor gets a short bilingual guide (`guide-copy.js`, wired in `app.js`): what the
+page answers, how to read it in 4 steps, what the five recommendations mean, and that the data is a
+demo. It opens once per visit (`sessionStorage`), can be reopened from the button under the title,
+and `?guide=0` turns it off. The Evidence Room shows the 4 most useful blocks first and keeps the
+rest under "More detail". Test: `node guide.test.mjs`.
+
 ## Documented boundaries (evidence-depth experiment findings)
 
 These are **explicit contract boundaries** — documented so callers and reviewers

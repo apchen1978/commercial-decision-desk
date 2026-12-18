@@ -56,7 +56,7 @@ const baseOpportunity = {
       quantityPricing: "12,000 metres is the RFP planning basis (in this case, 'metre' means one metre of finished width, supplied as finished goods and excluding on-site installation); target price is USD 12/metre (CIF) with a requested 5% discount. It is not a committed purchase quantity.",
       payment: "The RFP says payment 90 days after delivery; a referral note only mentions 30% advance. No one has yet said when or on what trigger the remaining 70% is paid.",
       specification: "Hospitality interior products; the sample/mockup is planning-level only. Hospitality fire-rating and certification still need formal approval evidence.",
-      authority: "Daniel Al-Mansoori is the demo procurement contact. Purchasing and technical paths are known; final commercial authority remains UNKNOWN.",
+      authority: "Daniel Al-Mansoori is the demo procurement contact. Purchasing and technical paths are known; no one has yet named who gives final commercial approval.",
       delivery: "The demo baseline quote is CIF Khalifa Port. Site installation, import clearance, duty, warranty and site liability are outside the supply scope until confirmed.",
       economics: "Revenue, product cost, trade/logistics, deal-specific cost and contingency are recorded; expected net contribution before funding is USD 36,000, not authority to accept the deal. The USD 6.60 per metre goods cost is a demo assumption, not a supplier quote.",
     },
@@ -123,12 +123,12 @@ const baseOpportunity = {
     },
   ],
   unknowns: [
-    { id: "UNK-1", label: "Released order volume", detail: "The 12,000-metre quantity is an indicative RFP planning baseline and the demo quote uses it as MOQ. The released purchase-order quantity, phased schedule and buyer commitment remain UNKNOWN until confirmed.", blocksPursue: true, resolveWith: "Buyer-issued purchase order or released quantity schedule confirming MOQ and phases" },
-    { id: "UNK-2", label: "Final payment terms", detail: "Contradictory sources (CTR-1): 90 days after delivery versus a verbal 30% advance. The trigger, timing and binding treatment of the remaining 70% balance are UNKNOWN until confirmed in writing.", blocksPursue: true, resolveWith: "Written confirmation of the buyer payment schedule, including the 30% / 70% triggers" },
-    { id: "UNK-3", label: "Installation and importer liability", detail: "Local installation, import clearance, duty, warranty/site liability and the final commercial approver remain UNKNOWN. Hospitality specification acceptance is evidenced only at planning level, not as a released commitment.", blocksPursue: false, resolveWith: "Written responsibility matrix, certification/approval checklist and named final approver" },
+    { id: "UNK-1", label: "Released order volume", detail: "The 12,000-metre quantity is an indicative RFP planning baseline and the demo quote uses it as MOQ. The released purchase-order quantity, phased schedule and buyer commitment stay unknown until confirmed.", blocksPursue: true, resolveWith: "Buyer-issued purchase order or released quantity schedule confirming MOQ and phases" },
+    { id: "UNK-2", label: "Final payment terms", detail: "Contradictory sources (CTR-1): 90 days after delivery versus a verbal 30% advance. The trigger, timing and binding treatment of the remaining 70% balance stay unknown until confirmed in writing.", blocksPursue: true, resolveWith: "Written confirmation of the buyer payment schedule, including the 30% / 70% triggers" },
+    { id: "UNK-3", label: "Installation and importer liability", detail: "Local installation, import clearance, duty, warranty/site liability and the final commercial approver are still unknown. Hospitality specification acceptance is evidenced only at planning level, not as a released commitment.", blocksPursue: false, resolveWith: "Written responsibility matrix, certification/approval checklist and named final approver" },
   ],
   whyNot: [
-    "Payment-terms contradiction (CTR-1) is unresolved — proceeding on assumed terms would convert UNKNOWN into fact.",
+    "Payment-terms contradiction (CTR-1) is unresolved — proceeding on assumed terms would turn an unknown into a fact.",
     "Installation + customs-liability scope is requested but outside the standard quoted scope.",
     "Indicative volume figures are unverified (VERIFICATION_REQUIRED tier).",
   ],
@@ -141,7 +141,7 @@ const baseOpportunity = {
   commercialTerms: {
     status: "INCOMPLETE",
     detail:
-      "DEMO / HYPOTHETICAL planning basis: 12,000 metres (one metre = one metre of finished width, excluding on-site installation) at a target USD 12/metre (CIF) = USD 144,000 expected revenue; CIF Khalifa Port; 60-day quote validity; MOQ baseline 12,000 metres; sample/mockup-approved planning scope. The buyer's RFP states 90 days after delivery while a referral note suggests 30% advance; the trigger and treatment of the remaining 70% balance are UNKNOWN, so binding payment terms are INCOMPLETE. A requested 5% discount and two competing supplier offers require scope-normalized comparison. The demo contact is a procurement path, not verified final authority.",
+      "DEMO / HYPOTHETICAL planning basis: 12,000 metres (one metre = one metre of finished width, excluding on-site installation) at a target USD 12/metre (CIF) = USD 144,000 expected revenue; CIF Khalifa Port; 60-day quote validity; MOQ baseline 12,000 metres; sample/mockup-approved planning scope. The buyer's RFP states 90 days after delivery while a referral note suggests 30% advance; the trigger and treatment of the remaining 70% balance are still unknown, so binding payment terms are INCOMPLETE. A requested 5% discount and two competing supplier offers require scope-normalized comparison. The demo contact is a procurement path, not verified final authority.",
     resolveWith: "Binding commercial terms in writing (payment schedule, CIF named place and excluded installation/import scope)",
     paymentEvidence: [
       { id: "PEV-1", label: "Buyer RFP: 90 days after delivery", state: "PROPOSED", source: "Demo buyer RFP", fragment: "Payment at 90 days after delivery", asOf: "2026-06-18 (demo)", humanStatus: "PENDING_REVIEW" },

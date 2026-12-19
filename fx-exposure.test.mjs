@@ -10,19 +10,19 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
 const withFx = (patch) => { const o = clone(opportunity); o.fx = { ...o.fx, ...patch }; return o; };
 const TODAY = "2026-09-29";
 
-// Sample: USD 79,200 of goods cost is paid in CNY with no hedge. Headroom is 36,000 - 28,800 = 7,200.
+// Sample: USD 79,200 of goods cost is paid in CNY with no hedge. Headroom is the adjusted contribution margin 33,144 (36,000 less 2,856 funding cost) - 28,800 = 4,344.
 const a = assessFx(opportunity, { today: TODAY });
 check(a.state === "OPEN" && a.needsAttention && a.hedgeUnknown, "an unhedged cost-currency exposure is open, with the hedge unknown");
 check(a.exposed === 79200 && a.unhedged === 79200, "exposure is the goods cost in the cost currency");
-check(a.headroom === 7200, "headroom is net contribution minus the owner's reference minimum");
-near(a.breakEvenMovePct, (7200 / 79200) * 100, 1e-9, "the move that uses up the headroom");
+check(a.headroom === 4344, "headroom is the adjusted contribution margin minus the owner's minimum");
+near(a.breakEvenMovePct, (4344 / 79200) * 100, 1e-9, "the move that uses up the headroom");
 near(a.moves.find((m) => m.pct === 3).impact, 2376, 1e-6, "a 3% move on 79,200");
-near(a.moves.find((m) => m.pct === 5).headroomUsedPct, (3960 / 7200) * 100, 1e-9, "a 5% move uses 55% of the headroom");
+near(a.moves.find((m) => m.pct === 5).headroomUsedPct, (3960 / 4344) * 100, 1e-9, "a 5% move uses 91% of the headroom");
 check(a.moves.find((m) => m.pct === 10).headroomUsedPct > 100, "a 10% move exceeds the headroom");
 
 // It registers a non-blocking UNKNOWN; currency risk is visible, never a veto.
 const unk = fxUnknown(opportunity, { today: TODAY });
-check(unk.id === "UNK-FX" && unk.blocksPursue === false && unk.detail.includes("9.1%"), "a non-blocking UNKNOWN that states the break-even move");
+check(unk.id === "UNK-FX" && unk.blocksPursue === false && unk.detail.includes("5.5%"), "a non-blocking UNKNOWN that states the break-even move");
 check(opportunity.unknowns.some((u) => u.id === "UNK-FX" && u.blocksPursue === false), "the sample fixture registers it");
 
 // Hedging.
@@ -31,7 +31,7 @@ check(fullHedge.state === "HEDGED" && fullHedge.unhedged === 0 && fullHedge.brea
 check(fxUnknown(withFx({ hedge: "FORWARD", hedgedPct: 100 })) === null, "no UNKNOWN once fully hedged");
 const half = assessFx(withFx({ hedge: "FORWARD", hedgedPct: 50 }), { today: TODAY });
 check(half.state === "PARTLY_HEDGED" && half.unhedged === 39600, "a 50% hedge leaves half open");
-near(half.breakEvenMovePct, (7200 / 39600) * 100, 1e-9, "half the exposure doubles the tolerable move");
+near(half.breakEvenMovePct, (4344 / 39600) * 100, 1e-9, "half the exposure doubles the tolerable move");
 const none = assessFx(withFx({ hedge: "NONE", hedgedPct: null }), { today: TODAY });
 check(none.state === "OPEN" && none.hedgeUnknown === false && none.hedgedPct === 0, "explicitly no hedge is known, not unknown");
 const unknownHedge = assessFx(withFx({ hedge: "UNKNOWN", hedgedPct: 100 }), { today: TODAY });
@@ -56,7 +56,7 @@ check(assessFx(withFx({ asOf: "not-a-date" }), { today: TODAY }).rateInfo.dateKn
 const ref = assessFx(opportunity, { today: TODAY, reference: { rate: 6.7105, asOf: "2026-09-28", source: "reference" } }).referenceShift;
 near(ref.changePct, (7.5 / 6.7105 - 1) * 100, 1e-9, "the declared rate is above the reference by 11.77%");
 near(ref.impact, 79200 * (7.5 / 6.7105 - 1), 1e-6, "the extra cost in the quote currency");
-check(ref.exceedsHeadroom === true && ref.headroomUsedPct > 100, "the gap alone exceeds the USD 7,200 headroom");
+check(ref.exceedsHeadroom === true && ref.headroomUsedPct > 100, "the gap alone exceeds the USD 4,344 headroom");
 check(assessFx(opportunity, { reference: { rate: 7.5 } }).referenceShift.impact === 0, "an equal reference rate changes nothing");
 const cheaper = assessFx(opportunity, { reference: { rate: 8 } }).referenceShift;
 check(cheaper.impact < 0 && cheaper.exceedsHeadroom === false, "a higher reference rate makes the cost cheaper, never flagged");

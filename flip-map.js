@@ -155,11 +155,14 @@ function economicsHeadroom(opp) {
   if (bridge.calculationStatus !== "CALCULATED" || bridge.minimumNetContribution === null) return null;
   return {
     currency: opp.economics?.currency ?? null,
-    net: bridge.expectedNetContribution,
+    net: bridge.comparedContribution,
+    beforeFunding: bridge.expectedNetContribution,
+    fundingCost: bridge.fundingCost,
+    basis: bridge.gapBasis,
     minimum: bridge.minimumNetContribution,
     gap: bridge.gap,
     gapPctOfRevenue: bridge.revenue > 0 ? (bridge.gap / bridge.revenue) * 100 : null,
-    gapPctOfNet: bridge.expectedNetContribution > 0 ? (bridge.gap / bridge.expectedNetContribution) * 100 : null,
+    gapPctOfNet: bridge.comparedContribution > 0 ? (bridge.gap / bridge.comparedContribution) * 100 : null,
     gateActive: Boolean(opp.margin && Number.isFinite(opp.margin.thresholdBps)),
   };
 }

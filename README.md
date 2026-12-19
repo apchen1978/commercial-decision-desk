@@ -302,7 +302,7 @@ deterministic** (re-run the command above to reproduce).
 - **Masking.** Each confirmation is also tested alone. In the sample, only resolving CTR-1 changes the state on its own; every other confirmation stays masked behind that higher-priority gate.
 - **The other direction.** Adverse findings (sanctions hit, unverified beneficial owner, weak category fit, low evidence, a declared margin threshold that is missed) are run through the real engine. One that changes nothing is reported as masked by a higher-priority gate.
 - **Vetoes and reassessments** (sanctions, declared margin threshold, weak category fit) are terminal: more documents cannot change them, so no route is offered.
-- **Economic headroom is presentation-only**, like `economics-bridge.js`. It shows how far net contribution sits above the decision-maker's reference minimum and never gates the engine, unless the decision-maker declares `margin.thresholdBps`.
+- **Economic headroom is presentation-only**, like `economics-bridge.js`. It shows how far the contribution margin sits above the decision-maker's minimum and never gates the engine, unless the decision-maker declares `margin.thresholdBps`. When a funding cost is entered (optional), the minimum is compared with the adjusted contribution margin after it, the same basis as the Trade Profit Navigator; without one the comparison is labelled "before funding cost". In the Gulf sample: 36,000 − 2,856 funding cost = 33,144, which is 4,344 above the 28,800 minimum.
 - Works for the demo sample and for a user-entered opportunity. Test: `node flip-map.test.mjs`.
 
 ## Payment security and currency (L/C, credit insurance, FX)

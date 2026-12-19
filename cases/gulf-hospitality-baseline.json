@@ -39,11 +39,11 @@
     },
     "terms": {
       "A": {
-        "label": "RFP: payment 90 days after delivery",
+        "label": "Tender: payment 90 days after delivery",
         "receipts": [{ "share": 1, "base": "delivery", "offset": 90, "late": true }]
       },
       "B": {
-        "label": "Referral note: 30% advance; timing of the 70% is UNKNOWN (assumed before shipment)",
+        "label": "Referral note: 30% advance; timing of the other 70% unknown (assumed before shipment)",
         "receipts": [{ "share": 0.3, "day": 0 }, { "share": 0.7, "day": 60, "late": true }]
       },
       "C": {

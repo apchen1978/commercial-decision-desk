@@ -52,7 +52,7 @@ function valueOf(opportunity, id) {
 function momentumEvidence(opportunity, economicsBridge) {
   return MOMENTUM_DIMENSIONS.map((dimension) => {
     if (dimension.id === "knownEconomics") {
-      const net = economicsBridge?.expectedNetContribution;
+      const net = economicsBridge?.comparedContribution ?? economicsBridge?.expectedNetContribution;
       if (economicsBridge?.calculationStatus !== "CALCULATED" || !Number.isFinite(net)) {
         return { ...dimension, value: "UNKNOWN", points: null, source: "economics" };
       }

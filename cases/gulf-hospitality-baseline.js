@@ -43,7 +43,7 @@ export const GULF_BASELINE = {
     },
     "terms": {
       "A": {
-        "label": "RFP: payment 90 days after delivery",
+        "label": "Tender: payment 90 days after delivery",
         "receipts": [
           {
             "share": 1,
@@ -54,7 +54,7 @@ export const GULF_BASELINE = {
         ]
       },
       "B": {
-        "label": "Referral note: 30% advance; timing of the 70% is UNKNOWN (assumed before shipment)",
+        "label": "Referral note: 30% advance; timing of the other 70% unknown (assumed before shipment)",
         "receipts": [
           {
             "share": 0.3,

@@ -198,9 +198,14 @@ function renderEconomicsBridge(bridge, currency) {
     rows.map((row, index) => '<div class="economics-row"><span>' + tx(row[0]) + '</span><strong>' + economicsValue(row[1], currency) + '</strong>' + (index === 0 ? "" : '<small>−</small>') + '</div>').join(""),
     '<div class="economics-divider"></div>',
     '<div class="economics-row economics-result"><span>' + tx("economics.netContribution") + '</span><strong>' + (bridge.expectedNetContribution === null ? tx("economics.notCalculated") : economicsValue(bridge.expectedNetContribution, currency)) + '</strong></div>',
+    bridge.adjustedContribution === null ? "" : [
+      '<div class="economics-row"><span>' + tx("economics.fundingCost") + '</span><strong>' + economicsValue(bridge.fundingCost, currency) + '</strong><small>−</small></div>',
+      '<div class="economics-divider"></div>',
+      '<div class="economics-row economics-result"><span>' + tx("economics.adjustedContribution") + '</span><strong>' + economicsValue(bridge.adjustedContribution, currency) + '</strong></div>',
+    ].join(""),
     '</div>',
     '<div class="economics-owner-input"><span>' + tx("economics.minimum") + '</span><strong>' + economicsValue(bridge.minimumNetContribution, currency) + '</strong></div>',
-    '<p class="economics-gap"><strong>' + tx("economics.gap") + '</strong> ' + (bridge.gap === null ? tx("economics.notCalculated") : economicsValue(bridge.gap, currency)) + '</p>',
+    '<p class="economics-gap"><strong>' + tx(bridge.gapBasis === "BEFORE_FUNDING" ? "economics.gapBeforeFunding" : "economics.gap") + '</strong> ' + (bridge.gap === null ? tx("economics.notCalculated") : economicsValue(bridge.gap, currency)) + '</p>',
     '<div class="economics-reading"><span>' + tx("economics.readingLabel") + '</span><strong>' + tx("economics.reading." + economicsReading(bridge)) + '</strong><p>' + tx("economics.interpretation." + economicsReading(bridge)) + '</p></div>',
     '<p class="economics-note">' + tx("economics.note") + '</p>',
   ].join("");
@@ -415,9 +420,12 @@ function renderBossThree(view, extras = {}) {
   const economicsEl = $("boss-three-economics");
   if (view.economicsLine && view.economicsLine.net !== null) {
     economicsEl.hidden = false;
-    economicsEl.textContent = fill("boss.economics", {
-      net: economicsValue(view.economicsLine.net, view.economicsLine.currency),
-      min: economicsValue(view.economicsLine.min, view.economicsLine.currency),
+    const line = view.economicsLine;
+    economicsEl.textContent = fill(line.adjusted === null ? "boss.economicsBefore" : "boss.economics", {
+      net: economicsValue(line.net, line.currency),
+      funding: economicsValue(line.funding, line.currency),
+      adjusted: economicsValue(line.adjusted, line.currency),
+      min: economicsValue(line.min, line.currency),
     });
   } else {
     economicsEl.hidden = true;
@@ -444,6 +452,7 @@ function renderCommitmentReview({ economics, exposure }) {
   const currency = current.economics?.currency || "CNY";
   const revenue = economics.revenue == null ? tx("economics.unknown") : economicsValue(economics.revenue, currency);
   const net = economics.expectedNetContribution == null ? tx("economics.unknown") : economicsValue(economics.expectedNetContribution, currency);
+  const adjusted = economics.adjustedContribution == null ? tx("economics.unknown") : economicsValue(economics.adjustedContribution, currency);
   const committed = exposure?.computed ? economicsValue(exposure.totalCommittedCny, "CNY") : tx("economics.unknown");
   content.innerHTML = `
     <div class="commitment-review-head">
@@ -451,7 +460,7 @@ function renderCommitmentReview({ economics, exposure }) {
       <p>${tx("commitment.intro")}</p>
     </div>
     <div class="commitment-review-grid">
-      <div class="commitment-review-block"><h4>${tx("commitment.upside")}</h4><p>${fill("commitment.upsideBody", { revenue, net })}</p></div>
+      <div class="commitment-review-block"><h4>${tx("commitment.upside")}</h4><p>${fill("commitment.upsideBody", { revenue, net, adjusted })}</p></div>
       <div class="commitment-review-block commitment"><h4>${tx("commitment.commitment")}</h4><p>${fill("commitment.commitmentBody", { quantity, timing, exposure: committed, delivery })}</p></div>
       <div class="commitment-review-block"><h4>${tx("commitment.notReady")}</h4><p>${tx("commitment.notReadyBody")}</p></div>
     </div>
@@ -1029,6 +1038,7 @@ function fillBlankIntake() {
   $("in-deal-cost").value = "";
   $("in-contingency").value = "";
   $("in-min-net").value = "";
+  $("in-funding-cost").value = "";
   $("in-buyer").value = d.buyerFit;
   $("in-category").value = d.categoryFit;
   $("in-evidence").value = d.evidenceQuality;
@@ -1095,6 +1105,7 @@ function collectBlankInput() {
       dealSpecificCost: $("in-deal-cost").value,
       contingency: $("in-contingency").value,
       minimumNetContribution: $("in-min-net").value,
+      fundingCost: $("in-funding-cost").value,
     },
     buyerFit: $("in-buyer").value,
     categoryFit: $("in-category").value,
@@ -1511,7 +1522,7 @@ function renderFlipMap() {
     const e = map.economics;
     const money = (v) => economicsValue(v, e.currency || "CNY");
     const pct = (v) => (v == null ? "?" : (Math.round(v * 10) / 10).toString());
-    economics = `<div class="flip-block"><h4>${tx("flip.econTitle")}</h4><p>${pathText("flip.econBody", { net: money(e.net), min: money(e.minimum), gap: money(e.gap), pctRev: pct(e.gapPctOfRevenue), pctNet: pct(e.gapPctOfNet) })}</p>${e.gateActive ? `<p>${tx("flip.econGate")}</p>` : ""}${current.id === "OPP-2026-008" ? `<p>${tx("flip.econNext")} <a href="${tradeProfitNavigatorUrl()}" target="_blank" rel="noopener noreferrer">${tx("flip.econLink")}</a></p>` : ""}</div>`;
+    economics = `<div class="flip-block"><h4>${tx("flip.econTitle")}</h4><p>${pathText(e.basis === "AFTER_FUNDING" ? "flip.econBody" : "flip.econBodyBefore", { net: money(e.net), before: money(e.beforeFunding), funding: money(e.fundingCost), min: money(e.minimum), gap: money(e.gap), pctRev: pct(e.gapPctOfRevenue), pctNet: pct(e.gapPctOfNet) })}</p>${e.gateActive ? `<p>${tx("flip.econGate")}</p>` : ""}${current.id === "OPP-2026-008" ? `<p>${tx("flip.econNext")} <a href="${tradeProfitNavigatorUrl()}" target="_blank" rel="noopener noreferrer">${tx("flip.econLink")}</a></p>` : ""}</div>`;
   }
 
   area.innerHTML = `

@@ -55,8 +55,12 @@ check(adverse["margin-below-threshold"].state === "DO_NOT_PURSUE", "a declared m
 
 // Economics is presentation-only headroom, never a gate.
 const e = map.economics;
-check(e.net === 36000 && e.minimum === 28800 && e.gap === 7200, "headroom equals net minus the owner reference minimum");
-check(e.gapPctOfRevenue === 5 && e.gapPctOfNet === 20, "headroom percentages are relative to revenue and to net");
+check(e.beforeFunding === 36000 && e.fundingCost === 2856 && e.net === 33144 && e.basis === "AFTER_FUNDING", "the minimum is compared after funding cost, like the navigator");
+check(e.minimum === 28800 && e.gap === 4344, "headroom equals adjusted contribution margin minus the owner minimum");
+check(Math.abs(e.gapPctOfRevenue - (4344 / 144000) * 100) < 1e-9 && Math.abs(e.gapPctOfNet - (4344 / 33144) * 100) < 1e-9, "headroom percentages are relative to revenue and to adjusted contribution margin");
+const unfunded = clone(opportunity); delete unfunded.economics.fundingCost;
+const ue = buildFlipMap(unfunded).economics;
+check(ue.basis === "BEFORE_FUNDING" && ue.net === 36000 && ue.gap === 7200, "without a funding cost the comparison stays before funding and says so");
 check(e.gateActive === false, "without a declared threshold the economics does not gate");
 const declared = clone(opportunity);
 declared.margin = { bps: 2500, thresholdBps: 2000 };

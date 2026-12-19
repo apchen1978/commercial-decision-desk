@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildEconomicsBridge } from "../economics-bridge.js";
-import { opportunity, PLANNING_FX_CNY_PER_USD } from "../fixtures.js";
+import { opportunity, PLANNING_FX_CNY_PER_USD, FUNDING_COST_USD } from "../fixtures.js";
 import { paymentExposure, evaluateDecision } from "../decision-engine.js";
 import { assessPaymentSecurity } from "../payment-security.js";
 
@@ -55,6 +55,7 @@ const economics = {
   dealSpecificCost: money(q * costs.dealSpecific),
   contingency: money(q * costs.contingency),
   minimumNetContribution: baseline.minimumNetContributionUsd,
+  fundingCost: FUNDING_COST_USD,
 };
 const draftCdd = structuredClone(opportunity);
 draftCdd.caseBaseline = reference;
@@ -110,6 +111,10 @@ const independentFunding = (23760 * 45 + 79200 * 15 + 102600 * 105) * 0.08 / 365
 near(base.financing.perUnit * q, independentFunding, "funding equals independent interval calculation");
 near(base.net, 36000 - independentFunding, "after-funding contribution reconciles");
 near(base.headroom, base.net - 28800, "headroom uses the fixed owner minimum");
+equal(FUNDING_COST_USD, Math.round(base.financing.perUnit * q), "CDD funding cost is the navigator's, rounded to whole USD");
+equal(cdd.gapBasis, "AFTER_FUNDING", "CDD compares the minimum after funding cost, like the navigator");
+near(cdd.adjustedContribution, base.net, "CDD adjusted contribution margin matches the navigator", 0.5);
+near(cdd.gap, base.headroom, "CDD cushion above the minimum matches the navigator", 0.5);
 near(base.financing.peakFundingPerUnit * q, 102600, "peak funding is not the receivable exposure");
 near(priceLimit.magnitude, base.headroom / 144000 * 100, "concession threshold verified independently for default terms A");
 near(calculateLanded(cfg, { priceMult: 1 - priceLimit.magnitude / 100 }).net, 28800, "computed concession actually reaches the fixed minimum");

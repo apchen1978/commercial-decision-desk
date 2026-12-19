@@ -15,6 +15,10 @@ import { GULF_BASELINE as baseline } from "./cases/gulf-hospitality-baseline.js"
 const total = (unitCost) => Math.round(baseline.quantity * unitCost * 100) / 100;
 export const GOODS_COST_USD = total(baseline.costsPerUnitUsd.goods);
 export const PLANNING_FX_CNY_PER_USD = baseline.supplierPaymentFx.cnyPerUsd;
+// Funding cost for the same case, taken from the Trade Profit Navigator (payment
+// terms A, 8% a year on the money tied up until the buyer pays), rounded to whole
+// USD. scripts/check-gulf-baseline.mjs recomputes it from the navigator.
+export const FUNDING_COST_USD = 2856;
 
 import { withDerivedUnknowns } from "./derived-unknowns.js";
 
@@ -50,7 +54,7 @@ const baseOpportunity = {
       specification: "飯店室內產品；樣品／實樣 僅作規劃基準。飯店防焰與認證仍需以正式核准文件確認。",
       authority: "Daniel Al-Mansoori 為示範採購聯絡人；採購與技術路徑已知，但最終商務核准人仍為未知。",
       delivery: "示範基準報價為 CIF Khalifa Port；現場安裝、進口清關、關稅、保固與場地責任未被納入供貨範圍。",
-      economics: "已填入收入、產品成本、貿易／物流、專案成本與風險準備金；資金成本前預期邊際貢獻 USD 36,000，仍不是接受訂單的授權。每公尺 USD 6.60 的商品成本為示範假設，不代表任何供應商報價。",
+      economics: "已填入收入、產品成本、貿易／物流、專案成本與風險準備金；邊際貢獻 USD 36,000，扣資金成本 USD 2,856 後的調整後邊際貢獻 USD 33,144，比底線 USD 28,800 多 USD 4,344，仍不是接受訂單的授權。每公尺 USD 6.60 的商品成本為示範假設，不代表任何供應商報價。",
     },
     en: {
       quantityPricing: "12,000 metres is the RFP planning basis (in this case, 'metre' means one metre of finished width, supplied as finished goods and excluding on-site installation); target price is USD 12/metre (CIF) with a requested 5% discount. It is not a committed purchase quantity.",
@@ -58,7 +62,7 @@ const baseOpportunity = {
       specification: "Hospitality interior products; the sample/mockup is planning-level only. Hospitality fire-rating and certification still need formal approval evidence.",
       authority: "Daniel Al-Mansoori is the demo procurement contact. Purchasing and technical paths are known; no one has yet named who gives final commercial approval.",
       delivery: "The demo baseline quote is CIF Khalifa Port. Site installation, import clearance, duty, warranty and site liability are outside the supply scope until confirmed.",
-      economics: "Revenue, product cost, trade/logistics, deal-specific cost and contingency are recorded; expected contribution margin before funding cost is USD 36,000, not authority to accept the deal. The USD 6.60 per metre goods cost is a demo assumption, not a supplier quote.",
+      economics: "Revenue, product cost, trade/logistics, deal-specific cost and contingency are recorded; contribution margin is USD 36,000, and USD 33,144 after USD 2,856 funding cost, USD 4,344 above the USD 28,800 minimum; this is not authority to accept the deal. The USD 6.60 per metre goods cost is a demo assumption, not a supplier quote.",
     },
   },
   economics: {
@@ -69,6 +73,7 @@ const baseOpportunity = {
     dealSpecificCost: total(baseline.costsPerUnitUsd.dealSpecific),
     contingency: total(baseline.costsPerUnitUsd.contingency),
     minimumNetContribution: baseline.minimumNetContributionUsd,
+    fundingCost: FUNDING_COST_USD,
   },
   trade: {
     deliveryTerm: "CIF",
@@ -136,7 +141,7 @@ const baseOpportunity = {
     "Strong Buyer Fit: the demo procurement desk has a defined category, indicative volume baseline and meeting path through Daniel Al-Mansoori (demo contact).",
     "Strong Category Fit: the product scope matches the core category.",
     "Clear import openness: the demo RFP explicitly invites international suppliers for delivery to Abu Dhabi.",
-    "The USD 36,000 expected contribution margin (before funding cost) is above the demo minimum reference of USD 28,800, before unresolved terms, scope and authority are accepted.",
+    "The USD 33,144 adjusted contribution margin (USD 36,000 less USD 2,856 funding cost) is above the demo minimum of USD 28,800, before unresolved terms, scope and authority are accepted.",
   ],
   commercialTerms: {
     status: "INCOMPLETE",

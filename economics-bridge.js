@@ -16,6 +16,11 @@ export function buildEconomicsBridge(input = {}) {
     dealSpecificCost: numeric(input.dealSpecificCost),
     contingency: numeric(input.contingency),
     minimumNetContribution: numeric(input.minimumNetContribution),
+    // Optional. Interest on the money tied up until the buyer pays. When it is
+    // known, the minimum is compared with the contribution margin after it, the
+    // same basis the Trade Profit Navigator uses. When it is blank it stays
+    // UNKNOWN (never 0) and the comparison is labelled "before funding cost".
+    fundingCost: numeric(input.fundingCost),
   };
   const required = ["revenue", "directCost", "tradeCost", "dealSpecificCost", "contingency"];
   const complete = required.every((key) => values[key] !== null);
@@ -23,13 +28,22 @@ export function buildEconomicsBridge(input = {}) {
     ? values.directCost + values.tradeCost + values.dealSpecificCost + values.contingency
     : null;
   const expectedNetContribution = complete ? values.revenue - totalKnownCosts : null;
-  const gap = expectedNetContribution !== null && values.minimumNetContribution !== null
-    ? expectedNetContribution - values.minimumNetContribution
+  const adjustedContribution = expectedNetContribution !== null && values.fundingCost !== null
+    ? expectedNetContribution - values.fundingCost
+    : null;
+  // The figure compared with the owner's minimum: after funding cost when known.
+  const comparedContribution = adjustedContribution ?? expectedNetContribution;
+  const gapBasis = comparedContribution === null ? null : adjustedContribution !== null ? "AFTER_FUNDING" : "BEFORE_FUNDING";
+  const gap = comparedContribution !== null && values.minimumNetContribution !== null
+    ? comparedContribution - values.minimumNetContribution
     : null;
   return {
     ...values,
     totalKnownCosts,
     expectedNetContribution,
+    adjustedContribution,
+    comparedContribution,
+    gapBasis,
     gap,
     calculationStatus: complete ? "CALCULATED" : "NOT_CALCULATED",
   };
@@ -48,8 +62,9 @@ export function economicsEvidenceTrace(bridge) {
 // Presentation-only reading. This never enters evaluateDecision() and carries
 // no threshold or approval meaning.
 export function economicsReading(bridge = {}) {
-  if (bridge.calculationStatus !== "CALCULATED" || !Number.isFinite(bridge.expectedNetContribution)) return "UNKNOWN";
-  if (bridge.expectedNetContribution > 0) return "POSITIVE";
-  if (bridge.expectedNetContribution === 0) return "BREAK_EVEN";
+  const value = Number.isFinite(bridge.comparedContribution) ? bridge.comparedContribution : bridge.expectedNetContribution;
+  if (bridge.calculationStatus !== "CALCULATED" || !Number.isFinite(value)) return "UNKNOWN";
+  if (value > 0) return "POSITIVE";
+  if (value === 0) return "BREAK_EVEN";
   return "NEGATIVE";
 }

@@ -57,7 +57,7 @@ export function assessFx(opp, { today = null, maxRateAgeDays = DEFAULT_MAX_RATE_
   const exposed = (directCost * share) / 100;
   const hedgeKnown = hedgedPct !== null && hedge !== "UNKNOWN";
   const unhedged = hedgeKnown ? exposed * (1 - hedgedPct / 100) : exposed;
-  const headroom = bridge.gap; // net contribution minus the decision-maker's reference minimum; null unless both are known
+  const headroom = bridge.gap; // contribution margin (after funding cost when known) minus the decision-maker's minimum; null unless both are known
   const moves = FX_MOVES_PCT.map((p) => {
     const impact = (unhedged * p) / 100;
     return { pct: p, impact, headroomUsedPct: headroom !== null && headroom > 0 ? (impact / headroom) * 100 : null };

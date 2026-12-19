@@ -78,7 +78,13 @@ export function buildBossThree({ paymentEvidence, delivery, timing, recommended,
     { id: "q3", questionKey: "boss.q3.question", traceKey: "boss.trace.decision", ...bossInvest(recommended, controls) },
   ];
   const economicsLine = economics && economics.calculationStatus === "CALCULATED"
-    ? { net: economics.expectedNetContribution, min: economics.minimumNetContribution, currency }
+    ? {
+      net: economics.expectedNetContribution,
+      funding: economics.fundingCost ?? null,
+      adjusted: economics.adjustedContribution ?? null,
+      min: economics.minimumNetContribution,
+      currency,
+    }
     : null;
   return { rows, economicsLine };
 }

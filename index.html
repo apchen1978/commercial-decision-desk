@@ -1567,7 +1567,7 @@
             </details>
             <details class="card intake-section">
               <summary data-i18n="economics.inputSummary">Deal Economics Bridge（選填）</summary>
-              <p class="muted" data-i18n="economics.inputHelper">只填入已有數字；缺少任何必要項目時，Expected Net Contribution 不計算。</p>
+              <p class="muted" data-i18n="economics.inputHelper">只填入已有數字；缺少任何必要項目時，預估邊際貢獻不計算。</p>
               <div class="field-row">
                 <label class="field"><span data-i18n="economics.directCost">直接產品成本</span><input type="number" id="in-direct-cost" min="0" /></label>
                 <label class="field"><span data-i18n="economics.tradeCost">Trade／物流成本</span><input type="number" id="in-trade-cost" min="0" /></label>
@@ -1576,7 +1576,10 @@
                 <label class="field"><span data-i18n="economics.dealSpecificCost">Deal-specific 商務成本</span><input type="number" id="in-deal-cost" min="0" /></label>
                 <label class="field"><span data-i18n="economics.contingency">Risk／Contingency</span><input type="number" id="in-contingency" min="0" /></label>
               </div>
-              <label class="field"><span data-i18n="economics.minimum">負責人最低可接受 Net Contribution</span><input type="number" id="in-min-net" min="0" /></label>
+              <div class="field-row">
+                <label class="field"><span data-i18n="economics.fundingCostInput">資金成本（選填：等買方付款期間的利息）</span><input type="number" id="in-funding-cost" min="0" /></label>
+                <label class="field"><span data-i18n="economics.minimum">負責人最低可接受邊際貢獻</span><input type="number" id="in-min-net" min="0" /></label>
+              </div>
             </details>
             <div class="field-row">
               <label class="field"><span data-i18n="input.buyerFit">買方契合度</span>

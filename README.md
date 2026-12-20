@@ -315,3 +315,7 @@ Three dimensions that decide whether a deal's money actually arrives and what is
 - **Network policy.** Revised from "no network calls": the engine and all assessments stay network-free, and `verify.mjs` enforces that only `fx-rate-source.js` makes a request, that it is a body-less GET, that it carries no opportunity data, and that only the UI layer imports it.
 
 Tests: `node payment-security.test.mjs`, `node fx-exposure.test.mjs`, `node fx-rate-source.test.mjs` (the network is faked; nothing touches the internet).
+
+## Static asset versions
+
+After editing local JS or CSS, run `node asset-versions.test.mjs --write` and commit the updated HTML alongside the changes. Run `node --test asset-versions.test.mjs` to detect stale content versions. GitHub Pages serves the checked-in HTML directly. The import maps cover the current static relative imports, with LF-normalized hashes. Existing cached HTML can remain until its own expiry.

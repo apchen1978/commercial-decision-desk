@@ -1,3 +1,4 @@
+import { ownerFollowUp } from "./final-decision-summary.js";
 // Canonical Deal Brief view model and export serializers.
 // Presentation-only: reads existing CDD evidence and outputs. It does not
 // evaluate decisions, add gates, infer missing values, or persist data.
@@ -185,6 +186,7 @@ export function buildDealBriefViewModel({ opportunity, engine, commercialView, t
     actions: actionData(commercialView),
     decisionPath: decisionPathData(decisionPathExperiment),
     humanDecision: humanDecision || null,
+    ownerFollowUp: ownerFollowUp(humanDecision, engine, language, opportunity),
     humanNote: humanNote || "",
     authority: {
       contactRole: valueOrUnknown(context.contactRole),
@@ -227,6 +229,9 @@ export function serializeDealBriefMarkdown(brief, language = "zh-TW") {
   const p = brief.position;
   const e = brief.economics;
   const tData = brief.trade;
+  const follow = brief.ownerFollowUp;
+  const paused = brief.humanDecision === "DO_NOT_PURSUE";
+  const reference = language === "zh-TW" ? "工作台原始分析，僅供重評參考" : "Desk analysis for reassessment only";
   const agenda = tData.negotiationPrep.length ? tData.negotiationPrep.map((item) => bullet(`${prepTitle(item, language)} — ${clean(item.question)}`)) : [bullet(label("noMeetingAgenda", language))];
   const evidence = tData.negotiationPrep.flatMap((item) => [clean(item.request), ...traceLines(item.evidenceTrace, language)]);
   const noCommit = tData.negotiationPrep.length ? tData.negotiationPrep.map((item) => bullet(`${prepTitle(item, language)}: ${clean(item.avoidCommitment)}`)) : [bullet(label("noCommitment", language))];
@@ -252,9 +257,14 @@ export function serializeDealBriefMarkdown(brief, language = "zh-TW") {
     `## ${label("executiveSnapshot", language)}`,
     line(label("recommendation", language), stateLabel(p.recommendation, language)),
     line(label("currentControl", language), p.blockers.length ? p.blockers.map((item) => clean(item.label)).join("; ") : label("noOpenControl", language)),
-    line(label("nextMeeting", language), tData.negotiationPrep.length ? tData.negotiationPrep.map((item) => clean(item.question)).join(" | ") : label("noMeetingAgenda", language)),
+    line(label("nextMeeting", language), paused ? follow.title : tData.negotiationPrep.length ? tData.negotiationPrep.map((item) => clean(item.question)).join(" | ") : label("noMeetingAgenda", language)),
     line(label("doNotCommit", language), tData.negotiationPrep.length ? tData.negotiationPrep.map((item) => clean(item.avoidCommitment)).join(" | ") : label("noCommitment", language)),
     line(label("humanDecision", language), brief.humanDecision ? stateLabel(brief.humanDecision, language) : label("notRecorded", language)),
+    ...(follow ? [
+      line(language === "zh-TW" ? "依你的決定，下一步" : "Your next action", follow.title),
+      follow.why,
+      follow.warning,
+    ] : []),
     "",
     `## ${label("currentPosition", language)}`,
     line(label("why", language), p.reasons.length ? p.reasons.map((reason) => exportReason(reason, language)).join(" | ") : UNKNOWN),
@@ -297,17 +307,17 @@ export function serializeDealBriefMarkdown(brief, language = "zh-TW") {
     ]) : [bullet(label("acceptanceRemedyUnknown", language))]),
     "",
     `## ${label("meetingAgenda", language)}`,
-    ...agenda,
+    ...(paused ? [reference] : agenda),
     `### ${label("evidenceToObtain", language)}`,
     ...(evidence.length ? evidence.map(bullet) : [bullet(label("noneRecorded", language))]),
     `### ${label("doNotCommitSection", language)}`,
     ...noCommit,
     "",
     `## ${label("priorityActions", language)}`,
-    ...actionBlocks,
+    ...(paused ? [follow.title, follow.why] : [follow ? (language === "zh-TW" ? "工作台依證據提出的建議" : "Desk recommendations based on evidence") : "", ...actionBlocks]),
     "",
     `## ${label("negotiationPrep", language)}`,
-    ...(tData.negotiationPrep.length ? tData.negotiationPrep.flatMap((item) => [
+    ...(paused ? [reference] : tData.negotiationPrep.length ? tData.negotiationPrep.flatMap((item) => [
       `### ${prepTitle(item, language)}`,
       line(label("ask", language), item.question),
       line(label("obtain", language), item.request),

@@ -50,7 +50,13 @@
       .rec { font-size: 18px; font-weight: 700; letter-spacing: 0.01em; }
       footer { margin-top: 30px; border-top: 1px solid var(--hairline); padding-top: 12px; font-size: 11.5px; color: var(--muted-2); }
     </style>
-  </head>
+  <script type="importmap">{
+  "imports": {
+    "./workbench-ledger-view.js": "./workbench-ledger-view.js?v=2080a3309711",
+    "./workbench-ledger.js": "./workbench-ledger.js?v=b92f4c44d634"
+  }
+}</script>
+</head>
   <body>
     <div class="wrap">
       <header>
@@ -135,6 +141,6 @@
 
       <footer>Decision Ledger · 本機唯讀回顧頁 · 快照由商務決策工作台匯出 · schema v1</footer>
     </div>
-    <script type="module" src="./workbench-ledger-view.js"></script>
+    <script type="module" src="./workbench-ledger-view.js?v=2080a3309711"></script>
   </body>
 </html>

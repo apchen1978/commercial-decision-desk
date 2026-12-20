@@ -1355,6 +1355,19 @@
       html:lang(zh-Hant) #mode-screen .scenario-flow::before { content: "判斷轉折"; letter-spacing: .08em; }
       /* 30-second reading on a phone: "where it is stuck" starts its own row, flush left like the others */
       @media (max-width: 700px) { .boss-three.sample-mode .boss-exec-field:nth-child(3) { grid-column: 1 / -1; margin-top: 12px; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--hairline); } }
+      #first-reply{margin:14px 0;padding:clamp(14px,2vw,24px);border:1px solid var(--line);border-top:4px solid var(--forest);background:var(--bone);color:var(--ink);border-radius:12px}
+      #first-reply h2{font-size:clamp(20px,3vw,26px);margin:5px 0 12px;line-height:1.25}
+      #first-reply small{color:var(--forest);font-weight:bold}
+      .reply-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .reply-pair div{background:white;padding:12px;border-left:3px solid var(--moss);font-size:15px;line-height:1.45}
+      .reply-pair div+div{border-color:var(--amber)}
+      #first-reply button{display:block;text-align:left;color:var(--forest);background:white;border:1px solid var(--line);font:inherit;font-size:15px;min-height:44px;padding:9px 12px;margin-top:8px;white-space:normal;width:100%;cursor:pointer}
+      #first-reply button[aria-pressed=true]{background:var(--forest);color:white}
+      #reply-note{margin-top:12px;line-height:1.45;font-size:15px}
+      #reply-note p{margin:6px 0}
+      #first-reply a{display:inline-block;padding:12px 0;color:var(--forest)}
+      #first-reply:not([hidden]):has(#reply-note:empty) ~ #workbench-sub{display:none}
+      body:has(#workbench:not([hidden]) #first-reply:not([hidden])) .answer-card{display:none}
     </style>
   </head>
   <body>
@@ -1495,6 +1508,7 @@
           <button type="button" class="secondary" id="btn-home" data-i18n="nav.backToStart">← 返回開始</button>
           <button type="button" class="secondary" id="btn-reset" data-i18n="nav.reset">重設</button>
         </div>
+        <section id="first-reply" hidden aria-labelledby="reply-title"></section>
         <h2 id="workbench-title" style="margin-top:18px">商機</h2>
         <p class="muted" id="workbench-sub"></p>
         <div class="scope-intro" data-i18n-aria-label="scope.aria">

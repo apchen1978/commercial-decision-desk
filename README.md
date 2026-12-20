@@ -152,7 +152,7 @@ human approval required, network policy (only the optional rate source may make 
 A first-time visitor gets a short bilingual guide (`guide-copy.js`, wired in `app.js`): what the
 page answers, how to read it in 4 steps, what the five recommendations mean, and that the data is a
 demo. It opens once per visit (`sessionStorage`), can be reopened from the button under the title,
-and `?guide=0` turns it off. The Evidence Room shows the 4 most useful blocks first and keeps the
+and direct sample or blank links skip it, as does `?guide=0`. The sample opens with a reply exercise that leaves all evidence and approvals intact. The Evidence Room shows the 4 most useful blocks first and keeps the
 rest under "More detail". Test: `node guide.test.mjs`.
 
 ## Documented boundaries (evidence-depth experiment findings)

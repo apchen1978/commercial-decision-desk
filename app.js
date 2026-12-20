@@ -913,10 +913,56 @@ $("intake-proposal-file").addEventListener("change", async (event) => {
 // Every "see how this deal gets negotiated" link opens the sample and lands on the reading.
 // A plain #mode-sample link does nothing when the address already ends in #mode-sample
 // (no hashchange), so the links are handled here instead of by the browser.
+// Local rehearsal only. No response is sent and no evidence is resolved.
+let replyChoice = null;
+function renderReply() {
+  const panel = $("first-reply");
+  const zh = language === "zh-TW";
+  const [rfp, referral] = tx("workbench.paymentRecords").split(/(?<=。)|(?<=\.) /);
+  const options = zh ? [
+    "可以，交貨後 90 天付款。",
+    "請先書面確認付款時程，我們再回覆。",
+    "我們就按預付 30% 安排。"
+  ] : [
+    "Agreed, payment is due 90 days after delivery.",
+    "Please confirm the payment schedule in writing first.",
+    "We’ll proceed on a 30% advance."
+  ];
+  const reasons = zh ? [
+    "詢價文件只是提案，和轉介說法有衝突。",
+    "先取得一份雙方能核對的書面版本。",
+    "口頭提過預付，沒說清楚尾款何時到期。"
+  ] : [
+    "The request is a proposal and conflicts with the referral.",
+    "Get one written version both sides can check.",
+    "The verbal advance leaves the balance and its due date unresolved."
+  ];
+  panel.innerHTML = `<small>${esc(tx("answer.kicker"))}</small>
+    <h2 id="reply-title">${zh ? "客戶催你確認，你先回哪一句？" : "The buyer wants confirmation. What do you say first?"}</h2>
+    <div class="reply-pair"><div>${esc(rfp)}</div><div>${esc(referral)}</div></div>
+    ${options.map((text,i) => '<button type="button" data-reply="'+i+'" aria-pressed="'+(replyChoice===i)+'">'+esc(text)+'</button>').join("")}
+    <div id="reply-note" role="status"></div>
+    <a href="#result-area">${zh ? "看完整證據與判斷 →" : "See the evidence and assessment →"}</a>`;
+  if (replyChoice !== null) {
+    $("reply-note").innerHTML = `<strong>${reasons[replyChoice]}</strong>
+      <p>${esc(tx("workbench.confirmPayment"))} ${zh ? "列明尾款觸發條件，交負責人覆核。" : "Specify what triggers the balance and send it to the decision-maker for review."}</p>
+      <p>${zh ? "即使付款時程釐清，數量、交期與收款保障仍待核實。先不承諾接單或出貨。" : "Quantity, delivery and payment security still need evidence. Hold off on accepting the order or promising shipment."}</p>
+      <button type="button" data-reply="reset">${zh ? "重選回覆" : "Try again"}</button>`;
+  }
+}
+$("first-reply").addEventListener("click", event => {
+  const choice = event.target.closest("[data-reply]")?.dataset.reply;
+  if (choice == null) return;
+  replyChoice = choice === "reset" ? null : Number(choice);
+  renderReply();
+  $("first-reply").querySelectorAll("[data-reply]")[replyChoice ?? 0].focus({preventScroll:true});
+  $("first-reply").scrollIntoView({block:"nearest",behavior:"instant"});
+});
+
 function openSampleReading() {
   if (mode !== "sample" || $("workbench").hidden) $("mode-sample").click();
   if (location.hash !== "#mode-sample") history.replaceState(null, "", location.pathname + location.search + "#mode-sample");
-  const target = $("result-area") && !$("result-area").hidden ? $("result-area") : $("workbench");
+  const target = $("workbench");
   target.scrollIntoView({ behavior: "instant", block: "start" });
 }
 document.querySelectorAll('a[href="#mode-sample"]').forEach((link) => link.addEventListener("click", (event) => {
@@ -926,6 +972,7 @@ document.querySelectorAll('a[href="#mode-sample"]').forEach((link) => link.addEv
 
 $("mode-sample").addEventListener("click", () => {
   mode = "sample";
+  replyChoice = null;
   $("workbench-title").textContent = tx("workbench.sampleTitle");
   $("workbench-sub").textContent = tx("workbench.sampleSubtitle");
   // sample mode: reuse the existing synthetic opportunity exactly as-is
@@ -939,6 +986,7 @@ $("mode-sample").addEventListener("click", () => {
 
 $("mode-blank").addEventListener("click", () => {
   mode = "blank";
+  $("first-reply").hidden = true;
   $("workbench-title").textContent = tx("workbench.blankTitle");
   $("workbench-sub").textContent = tx("workbench.blankSubtitle");
   current = null;
@@ -1385,6 +1433,8 @@ function renderResult() {
   const currency = economicsInput.currency || "CNY";
   const revenueDisplay = economics.revenue == null ? null : economicsValue(economics.revenue, currency);
   const netDisplay = economics.expectedNetContribution == null ? null : economicsValue(economics.expectedNetContribution, currency);
+  $("first-reply").hidden = mode !== "sample" || !g.materialContradictions.some(item => item.id === "CTR-1");
+  if (!$("first-reply").hidden) renderReply();
   renderBossThree(buildBossThree({
     paymentEvidence: tradeView.structure.paymentEvidence,
     delivery: tradeView.structure.delivery,
@@ -1828,6 +1878,7 @@ $("btn-reset").addEventListener("click", () => {
     humanNote = "";
     $("result-area").hidden = true;
   } else {
+    replyChoice = null;
     current = JSON.parse(JSON.stringify(opportunity));
     humanDecision = null;
     humanNote = "";
@@ -1874,6 +1925,6 @@ guide.addEventListener("close", () => {
 {
   let seen = false;
   try { seen = sessionStorage.getItem("cdd-guide-seen") === "1"; } catch {}
-  const skip = new URLSearchParams(location.search).get("guide") === "0" || location.hash === "#mode-blank";
+  const skip = new URLSearchParams(location.search).get("guide") === "0" || location.hash === "#mode-blank" || location.hash === "#mode-sample";
   if (!seen && !skip) openGuide();
 }

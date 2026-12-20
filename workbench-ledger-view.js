@@ -54,6 +54,11 @@ function renderSnapshot(data) {
   $("l-human").innerHTML = `<span class="tag human ${STATE_CLASS[human] === "unk" ? "unk" : ""}">${esc(STATE_LABELS[human] || human)}</span>`;
   $("l-human-note").textContent = s.humanNote ? `備註：${s.humanNote}` : "（無備註）";
 
+  if (s.ownerFollowUp) {
+    const { title, why, warning } = s.ownerFollowUp;
+    $("l-human-note").append(document.createElement("br"), [title, why, warning].filter(Boolean).join(" · "));
+  }
+
   // position — verbatim
   const reasons = s.position?.reasons || [];
   $("l-reasons").innerHTML = reasons.length ? reasons.map((r) => `<li>${esc(r)}</li>`).join("") : "<li>（無）</li>";

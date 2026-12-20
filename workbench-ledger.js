@@ -33,6 +33,7 @@ export function serializeLedgerSnapshot(brief, extra = {}) {
     authority: brief.authority ?? {},
     humanDecision: brief.humanDecision ?? "NOT_RECORDED",
     humanNote: brief.humanNote || "",
+    ownerFollowUp: brief.ownerFollowUp ?? null,
     boundary: brief.boundary ?? "",
     ...extra,
   };

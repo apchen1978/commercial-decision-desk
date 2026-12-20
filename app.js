@@ -20,7 +20,7 @@ import { buildEconomicsBridge, economicsEvidenceTrace, economicsReading } from "
 import { buildCommercialMomentum, buildEvidenceCoverage, momentumPresentationBand } from "./commercial-momentum.js";
 import { buildDealBriefViewModel, downloadDealBrief } from "./deal-brief.js";
 import { downloadLedgerSnapshot } from "./workbench-ledger.js";
-import { buildFinalDecisionSummaryState } from "./final-decision-summary.js";
+import { buildFinalDecisionSummaryState, ownerFollowUp } from "./final-decision-summary.js";
 import { createImportPreview, reviewImportSignal, confirmImportContext, buildConfirmedInput } from "./intake-import.js";
 import { buildBossThree } from "./boss-three.js";
 import { GUIDE_COPY, GUIDE_STATES } from "./guide-copy.js";
@@ -1831,19 +1831,21 @@ function renderDecisionPath() {
 function renderHumanDecision() {
   const note = $("human-note").value;
   $("human-decision-status").innerHTML = humanDecision
-    ? `<span class="ok-tag">${tx("result.humanDecision")}${stateLabel(humanDecision)}${note ? " — " + esc(note) : ""}</span>`
+    ? `<span class="${engine.available?.[humanDecision] === false ? "muted" : "ok-tag"}">${tx("result.humanDecision")}${stateLabel(humanDecision)}${note ? " — " + esc(note) : ""}</span>`
     : `<span class="muted">${tx("result.noHumanDecision")}</span>`;
   $("human-state-buttons").querySelectorAll("button").forEach((button) => {
     button.classList.toggle("sel", button.dataset.hstate === humanDecision);
   });
-  const next = current && engine ? buildCommercialViewModel(current, engine, decisionPathExperiment).actions?.[0] : null;
+  const next = ownerFollowUp(humanDecision, engine, language, current);
   const summary = buildFinalDecisionSummaryState({
     humanDecision,
     humanNote: note,
-    nextAction: next ? { title: actionTitle(next), why: actionWhy(next) } : null,
+    nextAction: next,
   });
   const summaryArea = $("final-decision-summary");
   summaryArea.hidden = !summary.active;
+  $("decision-warning").hidden = !next?.warning;
+  $("decision-warning").textContent = next?.warning || "";
   if (!summary.active) return;
   $("final-decision-value").textContent = stateLabel(summary.decision);
   $("final-decision-note").textContent = summary.note || tx("result.finalDecisionNoNote");

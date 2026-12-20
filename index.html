@@ -1368,8 +1368,38 @@
       #first-reply a{display:inline-block;padding:12px 0;color:var(--forest)}
       #first-reply:not([hidden]):has(#reply-note:empty) ~ #workbench-sub{display:none}
       body:has(#workbench:not([hidden]) #first-reply:not([hidden])) .answer-card{display:none}
+      #decision-warning { padding:12px 14px; border-left:4px solid #9a5719; color:#623507; background:#fff1d9; line-height:1.6; overflow-wrap:anywhere }
     </style>
-  </head>
+  <script type="importmap">{
+  "imports": {
+    "./app.js": "./app.js?v=21ddee8784c9",
+    "./fixtures.js": "./fixtures.js?v=478f8ff20fea",
+    "./cases/gulf-hospitality-baseline.js": "./cases/gulf-hospitality-baseline.js?v=80722999a2bf",
+    "./derived-unknowns.js": "./derived-unknowns.js?v=7dc1f815dcd2",
+    "./payment-security.js": "./payment-security.js?v=1dd1d50c2a8b",
+    "./economics-bridge.js": "./economics-bridge.js?v=522d82b0256a",
+    "./fx-exposure.js": "./fx-exposure.js?v=f42c3e3547a5",
+    "./decision-engine.js": "./decision-engine.js?v=0593bfa78b31",
+    "./workbench-adapter.js": "./workbench-adapter.js?v=d9faf378e28c",
+    "./payment-evidence.js": "./payment-evidence.js?v=e2d3c8383bab",
+    "./i18n.js": "./i18n.js?v=f08cd4a1fe30",
+    "./decision-path.js": "./decision-path.js?v=263cbefb0a48",
+    "./flip-map.js": "./flip-map.js?v=6cade21abf8b",
+    "./fx-rate-source.js": "./fx-rate-source.js?v=010e494ee35f",
+    "./assessment-source.js": "./assessment-source.js?v=f1170f6630cb",
+    "./commercial-action-layer.js": "./commercial-action-layer.js?v=271b1950d7f9",
+    "./acceptance-remedy-presentation.js": "./acceptance-remedy-presentation.js?v=6605d7dd61d8",
+    "./trade-deal-structure.js": "./trade-deal-structure.js?v=390f103259d4",
+    "./commercial-momentum.js": "./commercial-momentum.js?v=29d0d0cb6a46",
+    "./deal-brief.js": "./deal-brief.js?v=c5b219da3858",
+    "./final-decision-summary.js": "./final-decision-summary.js?v=ce658da92f92",
+    "./workbench-ledger.js": "./workbench-ledger.js?v=b92f4c44d634",
+    "./intake-import.js": "./intake-import.js?v=419f780af53b",
+    "./boss-three.js": "./boss-three.js?v=d92a2461334d",
+    "./guide-copy.js": "./guide-copy.js?v=d769e93a3d97"
+  }
+}</script>
+</head>
   <body>
     <nav class="portfolio-nav" aria-label="作品集導覽" data-i18n-aria-label="nav.label">
       <a id="nav-back" href="https://paulstradecraft.com/#commercial-decision-desk" data-i18n="nav.back">← 回作品集</a>
@@ -2017,6 +2047,7 @@
                 <p class="eyebrow" data-i18n="result.finalDecisionSummary">最終決策</p>
                 <p class="final-decision-boundary" data-i18n="result.finalDecisionSummaryBoundary">這是你的最終商業判斷。工作台提供證據與決策支援，最終承諾仍由你決定。</p>
               </div>
+              <p id="decision-warning" role="status" hidden></p>
               <div class="final-decision-grid">
                 <div class="final-decision-card">
                   <span class="muted" data-i18n="result.yourFinalDecision">你的最終判斷</span>
@@ -2061,6 +2092,6 @@
       </div>
     </div>
   </dialog>
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=21ddee8784c9"></script>
   </body>
 </html>

@@ -23,6 +23,7 @@ import { downloadLedgerSnapshot } from "./workbench-ledger.js";
 import { buildFinalDecisionSummaryState, ownerFollowUp } from "./final-decision-summary.js";
 import { createImportPreview, reviewImportSignal, confirmImportContext, buildConfirmedInput } from "./intake-import.js";
 import { buildBossThree } from "./boss-three.js";
+import { payLine } from "./pay-line.js";
 import { GUIDE_COPY, GUIDE_STATES } from "./guide-copy.js";
 
 const $ = (id) => document.getElementById(id);
@@ -937,12 +938,18 @@ function renderReply() {
     "Get one written version both sides can check.",
     "The verbal advance leaves the balance and its due date unresolved."
   ];
-  panel.innerHTML = `<small>${esc(tx("answer.kicker"))}</small>
+  // The picture slides from the last reply to this one, so it is drawn once as it was and then moved on.
+  const revenue = buildEconomicsBridge(current.economics).revenue, currency = current.economics.currency;
+  const picture = (choice) => payLine({ zh, total: revenue, currency, records: [rfp, referral], choice });
+  const before = panel.querySelector(".pay")?.dataset.state;
+  panel.innerHTML = `<div class="reply-ask"><small>${esc(tx("answer.kicker"))}</small>
     <h2 id="reply-title">${zh ? "客戶催你確認，你先回哪一句？" : "The buyer wants confirmation. What do you say first?"}</h2>
-    <div class="reply-pair"><div>${esc(rfp)}</div><div>${esc(referral)}</div></div>
-    ${options.map((text,i) => '<button type="button" data-reply="'+i+'" aria-pressed="'+(replyChoice===i)+'">'+esc(text)+'</button>').join("")}
+    ${options.map((text,i) => '<button type="button" data-reply="'+i+'" aria-pressed="'+(replyChoice===i)+'">'+esc(text)+'</button>').join("")}</div>
+    ${picture(replyChoice)}
     <div id="reply-note" role="status"></div>
     <a href="#result-area">${zh ? "看完整證據與判斷 →" : "See the evidence and assessment →"}</a>`;
+  const pay = panel.querySelector(".pay"), after = pay.dataset.state;
+  if (before && before !== after) { pay.dataset.state = before; void pay.offsetWidth; pay.dataset.state = after; }
   if (replyChoice !== null) {
     $("reply-note").innerHTML = `<strong>${reasons[replyChoice]}</strong>
       <p>${esc(tx("workbench.confirmPayment"))} ${zh ? "列明尾款觸發條件，交負責人覆核。" : "Specify what triggers the balance and send it to the decision-maker for review."}</p>
@@ -956,7 +963,9 @@ $("first-reply").addEventListener("click", event => {
   replyChoice = choice === "reset" ? null : Number(choice);
   renderReply();
   $("first-reply").querySelectorAll("[data-reply]")[replyChoice ?? 0].focus({preventScroll:true});
-  $("first-reply").scrollIntoView({block:"nearest",behavior:"instant"});
+  // On a phone the picture is under the replies: bring it up so the visitor sees what the reply does.
+  if (replyChoice !== null && innerWidth <= 1020) $("first-reply").querySelector(".pay").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  else $("first-reply").scrollIntoView({block:"nearest",behavior:"instant"});
 });
 
 function openSampleReading() {

@@ -945,15 +945,15 @@ function renderReply() {
   panel.innerHTML = `<div class="reply-ask"><small>${esc(tx("answer.kicker"))}</small>
     <h2 id="reply-title">${zh ? "客戶催你確認，你先回哪一句？" : "The buyer wants confirmation. What do you say first?"}</h2>
     ${options.map((text,i) => '<button type="button" data-reply="'+i+'" aria-pressed="'+(replyChoice===i)+'">'+esc(text)+'</button>').join("")}</div>
-    ${picture(replyChoice)}
     <div id="reply-note" role="status"></div>
+    ${picture(replyChoice)}
     <a href="#result-area">${zh ? "看完整證據與判斷 →" : "See the evidence and assessment →"}</a>`;
   const pay = panel.querySelector(".pay"), after = pay.dataset.state;
   if (before && before !== after) { pay.dataset.state = before; void pay.offsetWidth; pay.dataset.state = after; }
   if (replyChoice !== null) {
     $("reply-note").innerHTML = `<strong>${reasons[replyChoice]}</strong>
-      <p>${esc(tx("workbench.confirmPayment"))} ${zh ? "列明尾款觸發條件，交負責人覆核。" : "Specify what triggers the balance and send it to the decision-maker for review."}</p>
-      <p>${zh ? "即使付款時程釐清，數量、交期與收款保障仍待核實。先不承諾接單或出貨。" : "Quantity, delivery and payment security still need evidence. Hold off on accepting the order or promising shipment."}</p>
+      <p>${esc(tx("workbench.confirmPayment"))} ${zh ? "尾款何時起算也要寫清楚，再交主管覆核。" : "Include the trigger for the final payment and send the schedule to your manager for review."}</p>
+      <p>${zh ? "先不承諾接單或出貨。即使付款時程釐清，數量、交期與收款保障仍待核實。" : "Hold off on accepting the order or promising shipment. Quantity, delivery and payment security still need evidence."}</p>
       <button type="button" data-reply="reset">${zh ? "重選回覆" : "Try again"}</button>`;
   }
 }
@@ -962,10 +962,13 @@ $("first-reply").addEventListener("click", event => {
   if (choice == null) return;
   replyChoice = choice === "reset" ? null : Number(choice);
   renderReply();
-  $("first-reply").querySelectorAll("[data-reply]")[replyChoice ?? 0].focus({preventScroll:true});
-  // On a phone the picture is under the replies: bring it up so the visitor sees what the reply does.
-  if (replyChoice !== null && innerWidth <= 1020) $("first-reply").querySelector(".pay").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-  else $("first-reply").scrollIntoView({block:"nearest",behavior:"instant"});
+  const panel = $("first-reply");
+  const selected = panel.querySelector('[data-reply="' + (replyChoice ?? 0) + '"]');
+  selected.focus({ preventScroll: true });
+  // Keep the chosen reply and review instructions together on narrow screens.
+  const anchor = replyChoice !== null && innerWidth <= 1020 ? selected : panel;
+  anchor.scrollIntoView({ block: "start", behavior: "instant" });
+  if (replyChoice !== null) $("reply-note").scrollIntoView({ block: "nearest", behavior: "instant" });
 });
 
 function openSampleReading() {

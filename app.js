@@ -1,3 +1,4 @@
+import { mountOutcome } from "./outcome.js";
 // app.js — Commercial Decision Workbench controller (Slice #1).
 // Manual-first, human-led. No AI, no API key, no backend, no persistence.
 // The decision engine makes no network calls; the only request is the optional,
@@ -999,6 +1000,7 @@ $("mode-sample").addEventListener("click", () => {
 $("mode-blank").addEventListener("click", () => {
   mode = "blank";
   $("first-reply").hidden = true;
+  $("outcome-review").hidden = true;
   $("workbench-title").textContent = tx("workbench.blankTitle");
   $("workbench-sub").textContent = tx("workbench.blankSubtitle");
   current = null;
@@ -1447,6 +1449,9 @@ function renderResult() {
   const netDisplay = economics.expectedNetContribution == null ? null : economicsValue(economics.expectedNetContribution, currency);
   $("first-reply").hidden = mode !== "sample" || !g.materialContradictions.some(item => item.id === "CTR-1");
   if (!$("first-reply").hidden) renderReply();
+  const review = $("outcome-review");
+  review.hidden = $("first-reply").hidden;
+  if (!review.hidden) mountOutcome(review, language === "zh-TW", stateLabel(g.recommended));
   renderBossThree(buildBossThree({
     paymentEvidence: tradeView.structure.paymentEvidence,
     delivery: tradeView.structure.delivery,

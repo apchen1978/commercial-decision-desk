@@ -58,7 +58,7 @@ h1{margin:6px 0 4px;font-size:clamp(30px,3.6vw,44px);line-height:1.25}
 #first-reply button:hover{border-color:#77663f}
 #first-reply button[aria-pressed=true]{border-color:var(--champagne);background:#29251a;color:var(--cream);box-shadow:inset 4px 0 var(--champagne)}
 #first-reply button:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
-#reply-note{grid-area:note;margin:0;padding:20px 22px;border:1px solid var(--night-line);border-radius:16px;font-size:15.5px;line-height:1.6}
+#reply-note{grid-area:note;scroll-margin-bottom:16px;margin:0;padding:20px 22px;border:1px solid var(--night-line);border-radius:16px;font-size:15.5px;line-height:1.6}
 #reply-note:empty{display:none}
 #reply-note strong{color:var(--champagne);font-size:17px}
 #reply-note p{color:var(--mist)}
@@ -225,7 +225,8 @@ dialog.guide::backdrop{background:#060908d9}
 .guide-go,.guide-stay{min-height:50px}
 
 @media(max-width:1020px){
-  #first-reply{grid-template-columns:minmax(0,1fr);grid-template-areas:"ask" "pay" "note" "more";grid-template-rows:none}
+  .reply-ask button{scroll-margin-top:14px}
+  #first-reply{grid-template-columns:minmax(0,1fr);grid-template-areas:"ask" "note" "pay" "more";grid-template-rows:none}
 }
 @media(max-width:760px){
   .wrap{padding:18px 14px 40px}
